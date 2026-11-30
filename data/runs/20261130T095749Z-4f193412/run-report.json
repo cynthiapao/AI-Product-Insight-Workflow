@@ -1,0 +1,23 @@
+{
+  "run_id": "20261130T095749Z-4f193412",
+  "mode": "scheduled",
+  "status": "completed",
+  "candidate_count": 35,
+  "selected_count": 7,
+  "outputs": [
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/drafts/klad-agent-driven-painting-editable-strokes.json",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/drafts/klad-agent-driven-painting-editable-strokes.md",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/drafts/klad-agent-driven-painting-editable-strokes.card.html",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/klad-agent-driven-painting-editable-strokes/social.json",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/klad-agent-driven-painting-editable-strokes/x-post.md",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/klad-agent-driven-painting-editable-strokes/xiaohongshu.md",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/klad-agent-driven-painting-editable-strokes/image-plan.yml",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/klad-agent-driven-painting-editable-strokes/pr-body.md",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/klad-agent-driven-painting-editable-strokes/social-cards.html",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/klad-agent-driven-painting-editable-strokes/social-cards.css",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/inputs/assets/klad-agent-driven-painting-editable-strokes/README.md"
+  ],
+  "errors": [],
+  "started_at": "2026-11-30T09:57:49.018700Z",
+  "finished_at": "2026-11-30T09:59:08.845595Z"
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "candidate_id": "ee7718e33cff9b4b",
+    "name": "Klad",
+    "url": "https://github.com/klad-app/klad",
+    "source": "Hacker News Show",
+    "summary": "Klad, a paint app your coding agent can drive (source-available). I've been developing applications for a long time and have turned to game development as well lately. One of the things that frustrated me the most was that using AI agents for game development is very annoying in the art department. Your only options right now are to either use an image genAI model and roll the dice every time you want to make an edit, or have your agent draw with something like vectors. I was looking for an application that would allow me to ask an agent to make a first draft of whatever art I needed with actual brushes, and then be able to go in myself and edit every last stroke or layer that it created. Klad is that application. Written in Rust, it can be fully controlled by an agent through the CLI, and every function is available in a nice UI as well: a brush engine, frame-by-frame animation (and bones/IK), vectors, text layers, colours, layer effects, infinite undo (even after re-opening the file!),… Why I think it's useful for a wider audience: Adobe showed agents editing Photoshop files at MAX this week, with a private beta planned for early 2027. Klad is built on the same core idea, with ed",
+    "hn_story_id": 50454951,
+    "published_at": "2026-11-11T16:00:50Z",
+    "discovered_at": "2026-11-30T09:57:50.191483Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 5,
+      "product_depth": 5,
+      "evidence": 3,
+      "total": 4.7,
+      "reason": "可由代理驱动的绘画应用，代理起草+人工逐笔编辑的协作机制非常具体，是很好的产品拆解对象。"
+    }
+  },
+  {
+    "candidate_id": "dc620c0ab603a8a0",
+    "name": "Foolscap",
+    "url": "https://foolscap.works/",
+    "source": "Hacker News Show",
+    "summary": "Foolscap – a writing app that reads your book and never writes for you. People are scared of their ability to write and think atrophying, so I wondered: what if I built something that enhanced human creativity instead of destroying it by doing the thinking and writing for people? Foolscap is the result, or at least the first version of that idea that's fleshed out enough to share here. It reads as you write and picks out the structure: characters, ideas, threads, what's left hanging. You can respond to what it picks out, so there's a dialectic between the system and you as the writer. There's also an agent on the side, plugged into the same system, so you can ask about your book and fire off actions through conversation. It never writes into your work. The system can also follow theorems and proofs and string together their dependencies, but I haven't made that a focus yet. There's no Lean support, for example. If anyone's interested in that, I'd love to hear it. I want to build this by iterating with the people who use it: a tool that uses AI not to bypass the creative process, but to bring new tools to it. There's a free tier, and if you email hello@foolscap.works I'll send you a",
+    "hn_story_id": 50559749,
+    "published_at": "2026-11-19T13:21:20Z",
+    "discovered_at": "2026-11-30T09:57:50.190186Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 5,
+      "product_depth": 4,
+      "evidence": 3,
+      "total": 4.45,
+      "reason": "写作辅助但明确不代写，以结构提取与作者对话形成差异化产品哲学，机制清晰，值得深挖。"
+    }
+  },
+  {
+    "candidate_id": "8666dd459a7f5a9f",
+    "name": "Yogurt",
+    "url": "https://github.com/FrigadeHQ/yogurt",
+    "source": "Hacker News Show",
+    "summary": "Yogurt – Free, private, open-source alternative to Granola. Hey HN, I’m Eric and I want to share an OSS project that I’ve been building in my free time. Yogurt is a free, MIT licensed desktop app that uses on-device AI models to transcribe, summarize, and chat with your meetings. Here's a quick demo video: https://www.youtube.com/watch?v=BFfbXAwRq98 Similar to Granola, Yogurt runs in the background and does not join your calls. But unlike Granola, Yogurt is open-source, free to use, and private. Your meeting transcripts, call recordings, and summaries never leave your computer. As small OSS models have gotten faster and more powerful, Yogurt seemed like a pretty obvious win for privacy and cost conscious folks. You do not need a frontier model to summarize meeting notes or answer questions about them. And if you want to make your notes available to a frontier model, you can just share it with Anthropic, OpenAI, etc. directly via Yogurt’s local MCP server. There’s no need to use a paid cloud service as a middleman. I tried some of the most popular OSS note taking tools, and most were missing features like calendar integration, MCP server, etc. or required you to connect or create an",
+    "hn_story_id": 50454625,
+    "published_at": "2026-11-11T15:33:06Z",
+    "discovered_at": "2026-11-30T09:57:50.189994Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 4,
+      "product_depth": 4,
+      "evidence": 4,
+      "total": 4.35,
+      "reason": "本地优先的会议转录/总结桌面应用，有明确任务闭环、隐私取舍与 MCP 导出机制，适合拆解产品判断。"
+    }
+  },
+  {
+    "candidate_id": "15bc0d54c2e06b2d",
+    "name": "Aircad",
+    "url": "https://aircad.com/",
+    "source": "Hacker News Show",
+    "summary": "Aircad – Professional drafting and 3D modeling in the browser. Aircad is a professional CAD system running in the browser with deep AI integration. It includes professional grade drafting and documentation tools, NURBS-based solid modeling, and a lot more. You can make professional quality design documents with it. It is all integrated behind a scripting API that can do anything you can do in the interface and also perform complex modeling operations efficiently. It reads and writes file formats like DXF, DWG, STEP, and 3DM. I built Aircad because I was frustrated with what was out there. Current CAD tools are expensive and slow to improve. New features barely move the needle. With Aircad, you have fast, powerful geometry tools for just about anything, from conceptual models to your final design. The newer generation of web-based CAD isn’t comprehensive enough to complete a project or is slower than existing desktop products because it sends performance-sensitive work to a server (OnShape), or isn’t designed to scale to real work in a collaborative setting (many \"toy\" CAD tools). Current CAD collaboration workflows are fragile, costly, and complex. They’re file-based and separate t",
+    "hn_story_id": 50441350,
+    "published_at": "2026-11-10T15:01:19Z",
+    "discovered_at": "2026-11-30T09:57:50.190804Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 4,
+      "evidence": 3,
+      "total": 3.6,
+      "reason": "浏览器内专业 CAD，AI 集成与脚本 API 有机制可拆，但偏专业工具，AI 产品叙事较弱。"
+    }
+  },
+  {
+    "candidate_id": "347ef6e66648a298",
+    "name": "Keeping faces and features consistent across 24 AI-driven comic pages",
+    "url": "https://joonoo.art/create-comic",
+    "source": "Hacker News Show",
+    "summary": "Keeping faces and features consistent across 24 AI-driven comic pages. I created joonoo.art to turn family photos into picture books and comics. I was inspired to do it last summer because my granddaughter was very enthusiastic when I made up stories with her as the hero. It's been a major struggle to get it working consistently, though. It's hard enough to have ONE character be consistent in a series of images you create using image generation models like nano banana, but to maintain consistency of up to 4 main characters, all the side characters, the props (like dragons, submarines, spaceships, or what have you) throughout the book is a Herculean struggle! On top of that, I got really ambitious and wanted to do a worldwide launch supporting 24 languages - you can imagine the amount of testing it takes! It really buried me - especially as a side project. I nearly gave up on it. After I launched last year, I got a few orders and the customers who got the books (primarily in English in the U.S.) were happy, but I did not feel comfortable publicizing the product, so it languished. But then Fable came along and gave me hope. After a few months working with the great capabilities of Fa",
+    "hn_story_id": 50631791,
+    "published_at": "2026-11-24T17:53:53Z",
+    "discovered_at": "2026-11-30T09:57:50.191936Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.35,
+      "reason": "家庭照片生成绘本/漫画，角色一致性是真实痛点，但更偏生成能力展示，机制深度一般。"
+    }
+  },
+  {
+    "candidate_id": "f013d0870213fb27",
+    "name": "Venndetta",
+    "url": "https://trost.co/venndetta",
+    "source": "Hacker News Show",
+    "summary": "Venndetta, daily Venn diagram puzzles about real-world data. Hi HN - I made a small daily puzzle/trivia/real-world knowledge game where you have to drag the Venn diagram to match the data. It's a test of your intuition about real-world stats and data! Please check it out: https://trost.co/venndetta/ Every puzzle comes from a published source (Pew, Gallup, CDC, TRAC, etc.) with the link shown after you answer. The overlaps have to come from real cross-tabs or counts. Scoring is 40 pts for structure (which circles overlap, sit inside each other, or stay apart), 20 for circle sizes and 40 for region sizes. There are 4 new puzzles launched every day, and after the day's set you can play past puzzles in the archive. Progress stays in your browser. Candidate puzzles are researched by Claude agents, then each one is checked against its source by a separate agent. Feedback welcome!",
+    "hn_story_id": 50682432,
+    "published_at": "2026-11-28T21:47:13Z",
+    "discovered_at": "2026-11-30T09:57:50.192283Z",
+    "manual": false,
+    "score": {
+      "relevance": 3,
+      "novelty": 4,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.25,
+      "reason": "每日维恩图数据谜题，用代理研究+独立代理校验选题，AI 在内容生产链中的角色可拆。"
+    }
+  },
+  {
+    "candidate_id": "756f108252ce7003",
+    "name": "Carry",
+    "url": "https://carry.md/",
+    "source": "Hacker News Show",
+    "summary": "Carry – Save every AI conversations as Markdown, in a folder you Own. Carry let's you automatically save your chats from Gemini, ChatGPT, Claude and Grok as Markdown in a local folder on you computer. You can easily search across all apps and handoff to other if needed with one click.",
+    "hn_story_id": 50637995,
+    "published_at": "2026-11-25T03:19:02Z",
+    "discovered_at": "2026-11-30T09:57:50.191699Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 3,
+      "evidence": 2,
+      "total": 3.2,
+      "reason": "把多平台 AI 对话存为本地 Markdown，解决数据所有权与跨应用检索，机制简单但痛点真实。"
+    }
+  }
+]

@@ -1,0 +1,142 @@
+{
+  "social_standard": "v5",
+  "content_track": "deep_insight",
+  "article_slug": "klad-agent-driven-painting-editable-strokes",
+  "key_takeaway": "Klad 让编码代理用真实画笔作画，每一笔都保留为可编辑数据，使代理起草、人工精修成为可能，但代价是放弃了图像模型的快速出图能力。",
+  "x_post": {
+    "format": "thread",
+    "text": "With @klad_app:\n\nA useful AI painting tool should let you fix one leaf, not reroll the whole image.\n\nKlad gives coding agents real brushes. Every stroke stays editable data, so you can refine the agent's draft instead of starting over.",
+    "headline": "Klad: Agent-Painted Strokes You Can Edit",
+    "image_recommended": true,
+    "image_brief": "Use a real screenshot of the Klad editor showing agent-painted strokes and the editing interface, with a terminal window showing the klad command line.",
+    "alt_text": "Klad editor with agent-painted strokes and command line interface",
+    "visual_caption": "Every stroke stays editable data",
+    "comparison_rows": [
+      {
+        "label": "Klad",
+        "strength": "Editable stroke data, shared tools for agent and user",
+        "gap": "No image generation model, slower initial output"
+      },
+      {
+        "label": "Image generators",
+        "strength": "Fast high-fidelity images",
+        "gap": "Only reroll, no stroke-level editing"
+      }
+    ],
+    "thread": [
+      {
+        "text": "With @klad_app:\n\nA useful AI painting tool should let you fix one leaf, not reroll the whole image.\n\nKlad gives coding agents real brushes. Every stroke stays editable data, so you can refine the agent's draft instead of starting over.",
+        "image_kind": "cover",
+        "screenshot_id": null,
+        "alt_text": "Overview card showing Klad's agent-driven painting concept with editable strokes"
+      },
+      {
+        "text": "The agent paints through the klad command line, using the same brushes and layers as you. You watch its strokes appear in the editor, then take over to recolor, bend, move, or delete any of them.\n\nNo image model here. The agent decides what to paint; Klad provides the tools.",
+        "image_kind": "screenshot",
+        "screenshot_id": "klad-editor",
+        "alt_text": "Screenshot of Klad editor showing agent-painted strokes and editing tools"
+      },
+      {
+        "text": "This trades speed for control. Complex drawings may need many tool calls, and there's no quick high-fidelity generation. But for game art or precise iteration, editable strokes beat another dice roll.\n\nWould you trade image generation speed for stroke-level editability?",
+        "image_kind": "none",
+        "screenshot_id": null,
+        "alt_text": ""
+      }
+    ],
+    "mentions_applicable": true,
+    "official_mentions": [
+      {
+        "product_name": "Klad",
+        "handle": "@klad_app",
+        "profile_url": "https://x.com/klad_app",
+        "verification_status": "needs_review"
+      }
+    ],
+    "unresolved_product_mentions": []
+  },
+  "xiaohongshu": {
+    "title": "AI画画，每一笔都能改",
+    "body": "最近看到一个叫 Klad 的绘画应用，它让 AI 代理用真正的画笔在画布上作画，而且每一笔都保留为可编辑的数据。这意味着如果代理画的一片叶子不对，你可以直接修改那片叶子，而不是重新生成整张图。\n\n传统图像生成模型给你的是像素，想改只能重新掷骰子。Klad 把每一笔的路径、压力、画笔和颜色都存下来，你可以随时重新着色、弯曲、移动或删除任意一笔。代理通过命令行操作，和你在编辑器里用的是同一套画笔和图层，所以它的每一步都可见、可撤销。\n\n不过 Klad 没有图像生成模型，初始图像的质量取决于代理的绘画能力，而且复杂图像可能需要大量工具调用，速度慢、token 成本高。它更适合需要精确控制和迭代的专业用户，比如游戏美术，而不是寻求快速概念的普通用户。\n\n你觉得为了能逐笔修改，放弃快速出图值得吗？",
+    "hashtags": [
+      "AI绘画",
+      "人机协作",
+      "游戏美术"
+    ]
+  },
+  "carousel": [
+    {
+      "order": 1,
+      "kind": "cover",
+      "title": "Klad：代理作画，每一笔可编辑",
+      "body": "Klad 让编码代理用真实画笔作画，每一笔都保留为可编辑数据。你可以修复一片叶子，而不是重新生成整张图。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 2,
+      "kind": "screenshot",
+      "title": "代理在编辑器中作画",
+      "body": "截图显示代理通过命令行绘制的笔画出现在编辑器中，用户可以看到每一笔并直接修改。",
+      "comparison_rows": [],
+      "screenshot_id": "klad-editor"
+    },
+    {
+      "order": 3,
+      "kind": "comparison",
+      "title": "Klad 与图像生成器对比",
+      "body": "Klad 提供可编辑的笔画数据，但速度较慢；图像生成器快速出图，但只能重掷骰子。",
+      "comparison_rows": [
+        {
+          "label": "Klad",
+          "strength": "可编辑笔画数据，代理与用户共享工具",
+          "gap": "无图像生成模型，初始输出较慢"
+        },
+        {
+          "label": "图像生成器",
+          "strength": "快速生成高保真图像",
+          "gap": "只能重新生成，无法逐笔编辑"
+        }
+      ],
+      "screenshot_id": null
+    },
+    {
+      "order": 4,
+      "kind": "insight",
+      "title": "从生成器到协作者",
+      "body": "Klad 将 AI 代理的输出从不可编辑的像素转变为可操作的矢量笔画数据，使代理起草、人工精修成为可能。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 5,
+      "kind": "insight",
+      "title": "速度与控制的权衡",
+      "body": "复杂图像可能需要大量工具调用，token 成本高。Klad 更适合需要精确控制的专业用户，而非快速概念探索。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 6,
+      "kind": "closing",
+      "title": "产品启示",
+      "body": "将 AI 输出设计为可编辑的结构化数据，并让 AI 与用户共享同一套工具，可以支持真正的协作和迭代。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    }
+  ],
+  "screenshots": [
+    {
+      "screenshot_id": "klad-editor",
+      "filename": "01-klad-editor.png",
+      "required": true,
+      "source_kind": "product",
+      "purpose": "展示 Klad 编辑器中代理绘制的笔画和编辑界面，证明每一笔都可编辑。",
+      "capture": "截取 Klad 编辑器主界面，包含画布上的代理笔画、图层面板和工具栏，以及终端窗口中的 klad 命令。",
+      "annotation": "代理通过命令行绘制的笔画在编辑器中可见且可编辑",
+      "used_for": [
+        "x",
+        "xiaohongshu"
+      ]
+    }
+  ]
+}
