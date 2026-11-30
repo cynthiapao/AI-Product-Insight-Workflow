@@ -1,0 +1,12 @@
+article_slug: "klad-agent-driven-painting-editable-strokes"
+screenshots:
+  - screenshot_id: "klad-editor"
+    filename: "01-klad-editor.png"
+    required: true
+    source_kind: "product"
+    purpose: "展示 Klad 编辑器中代理绘制的笔画和编辑界面，证明每一笔都可编辑。"
+    capture: "截取 Klad 编辑器主界面，包含画布上的代理笔画、图层面板和工具栏，以及终端窗口中的 klad 命令。"
+    annotation: "代理通过命令行绘制的笔画在编辑器中可见且可编辑"
+    used_for:
+      - x
+      - xiaohongshu

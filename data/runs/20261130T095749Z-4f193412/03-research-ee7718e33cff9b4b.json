@@ -1,0 +1,63 @@
+{
+  "candidate": {
+    "candidate_id": "ee7718e33cff9b4b",
+    "name": "Klad",
+    "url": "https://github.com/klad-app/klad",
+    "source": "Hacker News Show",
+    "summary": "Klad, a paint app your coding agent can drive (source-available). I've been developing applications for a long time and have turned to game development as well lately. One of the things that frustrated me the most was that using AI agents for game development is very annoying in the art department. Your only options right now are to either use an image genAI model and roll the dice every time you want to make an edit, or have your agent draw with something like vectors. I was looking for an application that would allow me to ask an agent to make a first draft of whatever art I needed with actual brushes, and then be able to go in myself and edit every last stroke or layer that it created. Klad is that application. Written in Rust, it can be fully controlled by an agent through the CLI, and every function is available in a nice UI as well: a brush engine, frame-by-frame animation (and bones/IK), vectors, text layers, colours, layer effects, infinite undo (even after re-opening the file!),… Why I think it's useful for a wider audience: Adobe showed agents editing Photoshop files at MAX this week, with a private beta planned for early 2027. Klad is built on the same core idea, with ed",
+    "hn_story_id": 50454951,
+    "published_at": "2026-11-11T16:00:50Z",
+    "discovered_at": "2026-11-30T09:57:50.191483Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 5,
+      "product_depth": 5,
+      "evidence": 3,
+      "total": 4.7,
+      "reason": "可由代理驱动的绘画应用，代理起草+人工逐笔编辑的协作机制非常具体，是很好的产品拆解对象。"
+    }
+  },
+  "evidence": [
+    {
+      "title": "klad",
+      "url": "https://github.com/klad-app/klad",
+      "excerpt": "# klad ![The hero of klad.studio: a terminal beside the klad editor. An agent paints a sprout creature stroke by stroke through the klad command line; in the editor its leaves are recoloured, its mouth bent into a smile, a smudge moved and its blush blended; then the agent puts its parts in groups, keys them, and the creature walks while the editor's timeline plays](docs/images/creature-hero.gif) **Give your agent real brushes.** klad is a 2D painting and animation app you share with a coding agent. You paint in the editor with a pen. The agent paints through the `klad` command line, with the same brushes, on the same drawing, and each of you sees the other's strokes instantly. *Don't want to build it? The signed Mac app is on [klad.studio](https://klad.studio/pricing), and it updates itself.* **There is no image model in klad.** Your agent (Claude Code, Codex, Claude Desktop, anything that can run commands or speak MCP) decides what to paint; klad gives it brushes, layers and a timeline. Whatever either of you puts down stays what it was: a stroke with its path, pressure, brush and colour, a shape with its points, a fill with its region. So there's no rerolling and hoping for the best: if one leaf looks off, you fix that leaf. | | | |---|---| | ![A night scene: a hooded traveller holds a lantern on a pole out to a ruined stone arch, a small sprout creature following](docs/images/scene.png) | ![Twelve game props: a chest, a crate, a barrel, a torch, a potion, a key, a shield, a signpost, rope, a bedroll, mushrooms and a waystone](docs/images/kit.png) | *Drawings made with Claude Fable 5.2: the creature, the scene and the prop kit were painted stroke by stroke through the `klad` command line.* - **Site and guides:** [klad.studio](https://klad.studio), with these drawings replayed stroke by stroke. - **Made with klad:** made something? [Send it in](https://github.com/klad-app/klad/issues/new?template=made-with-klad.yml) for the gallery on klad.studio. - **Licence:** source-available, not open source. Free to build and use for yourself, and inside a company with less than 500,000 euros a year in revenue. See [Licence](#licence). - **Runs on:** macOS, with pen pressure and tilt. It also builds and passes its tests on Linux and Windows, checked on every change: see [What's rough](#whats-rough). - **Status:** early, and you build it yourself: see [Try it](#try-it). ## Why not just generate the picture? An image generator hands you pixels, and the only edit left is another roll of the dice. **klad keeps every stroke and every fill as data**: where it went, how hard it was pressed, its brush and its colour. Pick any of them hours later, yours or the agent's, and recolour it, bend it, move it or delete it. - **It's paint, not just vectors.** A stroke keeps its path and pressure like a vector does, and still lands as paint. Loaded oil leaves ridges that catch the light, and smudge drags the paint already on the layer. The smudge stays a stroke too: move it later and klad blends it again where it lands. - **It can also do just vectors.** Shapes with editable points, gradients, glows and real text in about fifty open fonts that come with it, for posters, covers and cards. - **It's a full painting and animation app.** Two dozen brushes and a brush editor, your own brushes in every drawing, perspective guides the brush follows, a grid and snapping, layers, masks, clipping, effects, a timeline with onion skins and clips, in-betweens made from your key drawings, bones with IK, several drawings open at once, and exports as PNG, JPEG, WebP, TIFF, PSD with its layers, PDF with sharp shapes, SVG, video, sprite sheets, GIFs or straight into Godot. - **It does pixel art on a real grid.** Whole pixels in the colours of a palette, with tiles, palette variants and Aseprite files in and out: see [Pixel art](#pixel-art). - **Your drawings stay yours.** A drawing is a folder of ordinary files on your computer, and klad needs no account. It only looks for a new version once a day, and you can turn that off. An edit changes only the files of what it edits, so drawings live well in git. ## Working with your agent 1. **Ask.** Tell your agent what the drawing needs, in plain words: a lantern for the inn, lit from the left, on its own layer. 2. **Watch.** It paints through the `klad` command line, and its strokes show up in your editor as it works. 3. **Point.** Pin a note on the canvas or select the part you mean (\"more moss on this side\"). The agent reads both. 4. **Take over.** Repaint whatever you like by hand, the agent's strokes as much as your own. Its strokes are marked as its own and every change is one step in a shared history, so you can undo any of it. The prompt to start with is under [Try it](#then-let-your-agent-paint). klad comes with three agent skills, all in `docs/skill/` and all MIT, so use them with any agent and any tool: - `klad skill`: the tool. How to look at a drawing, change it and check the result. - `klad skill ",
+      "source_type": "official",
+      "retrieved_at": "2026-11-30T09:58:02.693695Z"
+    },
+    {
+      "title": "Klad",
+      "url": "https://news.ycombinator.com/item?id=50454951",
+      "excerpt": "In the future, I wonder if agents will still try to leave some sort of hard to detect “watermark” using this new generation of tools? This is a really great tool that solves a specific pain point with image models though\nThis looks very interesting, so the outputs are svg? Will definitely give it a try\nHmm this is interesting, perhaps you could pair it with image gen and add code to seperate the layers instead of individual brush strokes. Could be very token costly. Will try though\nThe project looks really cool. Do you have an average measure of the time taken for a generation and the number of tool calls?\nI have been meaning to find/build a tool that would sit in between the pre-production assets of a movie clip (script, characters, locations, prop assets) and the moment you press generate. I envisioned it as some sort of a flipbook that would allow me to *cheaply* get a low-res idea of what the 'generate' click would get me, without having to burn movie making tokens. This may not be exactly it, but it nudged me into a direction. Thanks! I will give it a try and report back.",
+      "source_type": "community",
+      "retrieved_at": "2026-11-30T09:58:03.092053Z"
+    }
+  ],
+  "verified_facts": [
+    "Klad 是一个 2D 绘画与动画应用，用户可以在编辑器中用笔绘画，编码代理则通过 `klad` 命令行使用相同的画笔在同一幅画上绘画。",
+    "Klad 中不存在图像生成模型；代理（如 Claude Code、Codex、Claude Desktop 或任何能运行命令或使用 MCP 的工具）决定画什么，Klad 为其提供画笔、图层和时间线。",
+    "Klad 将每一笔和每个填充都保存为数据（路径、压力、画笔、颜色），因此之后可以重新着色、弯曲、移动或删除任意一笔。",
+    "Klad 用 Rust 编写，采用源码可用（source-available）许可，而非开源；可免费构建和自用，也可在年收入低于 50 万欧元的公司内使用。",
+    "Klad 可在 macOS 上运行并支持压感和倾斜，同时在 Linux 和 Windows 上也能构建并通过测试。",
+    "Klad 包含画笔引擎、逐帧动画、骨骼与 IK、矢量、文本图层、图层效果，以及重新打开文件后仍可用的无限撤销。",
+    "Klad 支持导出为 PNG、JPEG、WebP、TIFF、带图层的 PSD、PDF、SVG、视频、精灵表、GIF，或直接导出到 Godot。",
+    "Klad 附带三个代理技能，均位于 `docs/skill/` 下，且均采用 MIT 许可。",
+    "一幅画在本地以普通文件文件夹的形式存储，Klad 无需账户，并且每天只检查一次新版本（可关闭）。",
+    "Klad 被描述为处于早期阶段，需要用户自行构建。",
+    "Hacker News 评论者询问输出是否为 SVG，并询问生成的平均耗时和工具调用次数。",
+    "Hacker News 评论者建议将 Klad 与图像生成结合，并用代码分离图层，而不是逐笔绘制。"
+  ],
+  "open_questions": [
+    "代理通过 Klad 命令行绘制一幅典型画作需要多长时间，以及需要多少次工具调用？",
+    "Klad 的输出格式是什么——是 SVG、基于笔画的专有格式，还是两者兼有？",
+    "Klad 的代理驱动绘画在真实游戏美术工作流中的效果如何，是否有独立评测？",
+    "Klad 的源码可用许可在实践中如何执行，它是否被广泛视为开源？",
+    "Klad 在 Linux 和 Windows 上的支持有多成熟，考虑到它被描述为早期阶段且主要面向 macOS？",
+    "Klad 能否与图像生成模型结合，以分离图层而非逐笔绘制？",
+    "Klad 是否提供任何机制来检测或标记代理生成的笔画（例如水印）？",
+    "Klad 与 Adobe 宣布的 Photoshop 代理编辑功能相比如何？"
+  ],
+  "quality": "usable",
+  "collection_diagnostics": []
+}
