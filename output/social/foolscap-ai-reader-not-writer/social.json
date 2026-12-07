@@ -1,0 +1,160 @@
+{
+  "social_standard": "v5",
+  "content_track": "deep_insight",
+  "article_slug": "foolscap-ai-reader-not-writer",
+  "key_takeaway": "Foolscap 通过只读不写的结构性反馈，帮助作者发现人物、线索和事实不一致，同时把修改决策权完全留给用户。",
+  "x_post": {
+    "format": "thread",
+    "text": "With @foolscapworks:\n\nMost AI writing tools lower the barrier to producing words. Foolscap does the opposite: it reads your draft, flags structural problems, and never writes a word for you.",
+    "headline": "Foolscap: AI as Reader, Not Writer",
+    "image_recommended": true,
+    "image_brief": "Use a real screenshot of Foolscap's example reading of The Hound of the Baskervilles, showing the three structural flags. This demonstrates the product's core value without overclaiming.",
+    "alt_text": "Foolscap's example reading of The Hound of the Baskervilles showing three structural flags: facts that don't agree, the dog never described, and the repetition of 'running'.",
+    "visual_caption": "AI that reads your draft and flags problems—but never writes a word.",
+    "comparison_rows": [
+      {
+        "label": "Foolscap",
+        "strength": "Read-only structural feedback that preserves author agency",
+        "gap": "Unknown accuracy and unverified for non-fiction"
+      },
+      {
+        "label": "Typical AI writing tools",
+        "strength": "Lower the barrier to producing text",
+        "gap": "Risk of skill atrophy and loss of author voice"
+      }
+    ],
+    "thread": [
+      {
+        "text": "With @foolscapworks:\n\nMost AI writing tools lower the barrier to producing words. Foolscap does the opposite: it reads your draft, flags structural problems, and never writes a word for you.",
+        "image_kind": "cover",
+        "screenshot_id": null,
+        "alt_text": "Overview of Foolscap's read-only AI writing feedback approach"
+      },
+      {
+        "text": "The core experience is built around structural extraction. Import a draft from Word, Scrivener, Google Docs, Markdown, or an entire Obsidian vault.\n\nFoolscap identifies characters, ideas, threads, and unresolved plot points.",
+        "image_kind": "screenshot",
+        "screenshot_id": "foolscap-example",
+        "alt_text": "Foolscap's example reading of The Hound of the Baskervilles showing three structural flags"
+      },
+      {
+        "text": "The official example uses The Hound of the Baskervilles. Foolscap flags three things:\n\n- Facts that don't agree: Sir Henry is said to have been farming in Canada, but earlier he was last heard of in America.",
+        "image_kind": "screenshot",
+        "screenshot_id": "foolscap-example",
+        "alt_text": "Foolscap's three structural observations on The Hound of the Baskervilles"
+      },
+      {
+        "text": "This creates a dialectical loop: the system keeps making observations, the author keeps making judgments.\n\nIt's more like a reader who knows your book well than a co-author. The AI never writes or rewrites a word.",
+        "image_kind": "none",
+        "screenshot_id": null,
+        "alt_text": ""
+      },
+      {
+        "text": "The boundaries are real. There's no independent accuracy data yet, so false positive rates are unknown. If it flags too many non-issues, authors will waste time filtering.\n\nEffectiveness on non-fiction is unverified.",
+        "image_kind": "none",
+        "screenshot_id": null,
+        "alt_text": ""
+      },
+      {
+        "text": "Foolscap represents a counter-trend: AI tools that augment rather than replace. That's valuable when users fear skill atrophy.\n\nBut success depends on extraction accuracy and workflow fit. If false positives pile up, users will leave.",
+        "image_kind": "none",
+        "screenshot_id": null,
+        "alt_text": ""
+      }
+    ],
+    "mentions_applicable": true,
+    "official_mentions": [
+      {
+        "product_name": "Foolscap",
+        "handle": "@foolscapworks",
+        "profile_url": "https://x.com/foolscapworks",
+        "verification_status": "needs_review"
+      }
+    ],
+    "unresolved_product_mentions": []
+  },
+  "xiaohongshu": {
+    "title": "AI只挑刺不代写，反而更想用",
+    "body": "最近看到一个叫 Foolscap 的写作工具，它不帮你写一个字，只读你的书稿，然后指出结构问题。比如人物设定前后矛盾、埋了线索没回收、读者可能卡住的段落。每个问题都指向你的原文，你可以采纳、搁置，或者标记为“我就是故意的”。\n\n这种设计让我想到一个矛盾：AI 越会代写，我们越担心自己不会写。Foolscap 的答案是让 AI 当读者，而不是作者。它用 AI 的模式识别能力帮你发现盲点，但把修改决策权完全留给你。\n\n官网用《巴斯克维尔的猎犬》举例，指出了三个问题：事实不一致（继承人一会儿在加拿大种地，一会儿又在美国）、狗从未被描述（福尔摩斯从齿痕推断是卷毛猎犬，但狗出现时没有确认）、'running' 的重复（把脚印变成了恐怖场景）。这些反馈不给修改建议，只把问题摆到你面前。\n\n不过它也有边界。目前没有独立评测数据，误报率未知。如果频繁标出不存在的问题，作者反而要花时间筛选。而且它对非故事类文本的效果没验证过，有人在 Hacker News 上问适不适合教学类书籍，官方没给出实证回答。\n\n我觉得这类工具更适合当写作过程中的“第二读者”，而不是替代编辑。它提供外部视角，帮你看到自己忽略的问题，但最终判断和修改还是得自己来。\n\n你会选一个只指出问题、绝不代写的 AI 写作工具，还是更想要一个能直接帮你改稿的？",
+    "hashtags": [
+      "AI写作",
+      "产品设计",
+      "用户主权"
+    ]
+  },
+  "carousel": [
+    {
+      "order": 1,
+      "kind": "cover",
+      "title": "AI 只挑刺，不代写",
+      "body": "Foolscap 读取你的书稿，指出结构问题，却从不替你写一个字。它把创作决策权完整交还给作者，回应了 AI 代写泛滥下的能力焦虑。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 2,
+      "kind": "screenshot",
+      "title": "官方示例：三个结构问题",
+      "body": "官网以《巴斯克维尔的猎犬》为例，展示了三条识别结果：事实不一致、狗从未被描述、'running' 的重复。每个问题都指向原文，但不提供修改建议。",
+      "comparison_rows": [],
+      "screenshot_id": "foolscap-example"
+    },
+    {
+      "order": 3,
+      "kind": "comparison",
+      "title": "Foolscap vs 典型 AI 写作工具",
+      "body": "Foolscap 通过只读反馈保留作者主体性，而典型 AI 写作工具直接代写，可能削弱思考能力。",
+      "comparison_rows": [
+        {
+          "label": "Foolscap",
+          "strength": "只读反馈，保留作者决策权",
+          "gap": "准确率未知，非虚构效果未验证"
+        },
+        {
+          "label": "典型 AI 写作工具",
+          "strength": "降低写作门槛，快速产出文本",
+          "gap": "可能导致技能退化和作者声音丢失"
+        }
+      ],
+      "screenshot_id": null
+    },
+    {
+      "order": 4,
+      "kind": "insight",
+      "title": "辩证式交互：观察与判断",
+      "body": "系统不断提出观察，作者不断做出采纳、搁置或标记为有意为之的判断。这种循环让用户始终掌握主动权，AI 只是熟悉书稿的读者。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 5,
+      "kind": "insight",
+      "title": "问题与边界",
+      "body": "结构提取的准确率没有独立评测，误报率未知。非故事类文本效果未经验证。隐私承诺存在模糊地带：私有模式下核心功能是否可用尚不明确。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 6,
+      "kind": "closing",
+      "title": "产品启示",
+      "body": "在用户担心被 AI 取代的领域，将 AI 定位为增强者而非替代者，通过只读反馈和用户决策权设计，可以建立信任并创造差异化价值。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    }
+  ],
+  "screenshots": [
+    {
+      "screenshot_id": "foolscap-example",
+      "filename": "01-foolscap-example.png",
+      "required": true,
+      "source_kind": "product",
+      "purpose": "展示 Foolscap 对《巴斯克维尔的猎犬》的结构分析结果，证明其只读反馈机制。",
+      "capture": "截取官网示例页面中显示三条识别结果的部分，包括事实不一致、狗从未被描述、'running' 的重复，以及指向原文的标注。",
+      "annotation": "可标注“只指出问题，不提供修改建议”。",
+      "used_for": [
+        "x",
+        "xiaohongshu"
+      ]
+    }
+  ]
+}

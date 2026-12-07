@@ -1,0 +1,63 @@
+{
+  "candidate": {
+    "candidate_id": "dc620c0ab603a8a0",
+    "name": "Foolscap",
+    "url": "https://foolscap.works/",
+    "source": "Hacker News Show",
+    "summary": "Foolscap – a writing app that reads your book and never writes for you. People are scared of their ability to write and think atrophying, so I wondered: what if I built something that enhanced human creativity instead of destroying it by doing the thinking and writing for people? Foolscap is the result, or at least the first version of that idea that's fleshed out enough to share here. It reads as you write and picks out the structure: characters, ideas, threads, what's left hanging. You can respond to what it picks out, so there's a dialectic between the system and you as the writer. There's also an agent on the side, plugged into the same system, so you can ask about your book and fire off actions through conversation. It never writes into your work. The system can also follow theorems and proofs and string together their dependencies, but I haven't made that a focus yet. There's no Lean support, for example. If anyone's interested in that, I'd love to hear it. I want to build this by iterating with the people who use it: a tool that uses AI not to bypass the creative process, but to bring new tools to it. There's a free tier, and if you email hello@foolscap.works I'll send you a",
+    "hn_story_id": 50559749,
+    "published_at": "2026-11-19T13:21:20Z",
+    "discovered_at": "2026-12-07T09:56:48.011023Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 4,
+      "product_depth": 5,
+      "evidence": 4,
+      "total": 4.6,
+      "reason": "写作辅助工具，明确反'代写'定位，读取书稿抽取人物/线索/悬疑点并与作者形成辩证互动，机制清晰可拆，有免费层和可体验网页，非常适合作为AI PM作品集案例。"
+    }
+  },
+  "evidence": [
+    {
+      "title": "Foolscap · foolscap.works — a reader for your book that never writes a word",
+      "url": "https://foolscap.works/",
+      "excerpt": "Foolscap · foolscap.works — a reader for your book that never writes a word\nYour book, alive as you write it.\nA writing app that reads as you write and picks out your book's structure: its characters, ideas, threads, what's left hanging. It never writes a word for you. It is made to strengthen your writing and thinking, not to do them for you.\nYour writing is encrypted, and never used to train AI.\nThree things it noticed in\nThe Hound of the Baskervilles\nFacts that don't agree\nWhere the heir has been\nSir Henry is said to have been farming in Canada, but the earlier account has him last heard of in America.\n“he had been farming in Canada”\nThe dog never described\nHolmes deduces a curly-haired spaniel from the tooth marks; when the dog arrives, nothing confirms it.\n“it is a curly-haired spaniel”\nThe repetition of running\nThe repeated “running” turns the footprints into a scene of terror, and the rhythm builds to the fall.\n“running desperately, running for his life”\nSee the whole reading →\nBring in your draft, or write in it.\nWord, Scrivener, Google Docs (as .docx), Markdown, a whole Obsidian vault.\nFacts that don't agree between chapters, threads you raise and never settle, passages a reader may stumble on, who is who, each pointed at your own words.\nTake a point up, set it aside, or call it deliberate. Foolscap never writes or rewrites a word of your book.\nYour book stays yours\nNever used to train any AI, by us or by anyone we work with.\nNobody at Foolscap reads it. It is encrypted where it is kept.\nMake a book private, and nothing of it is sent to any AI.\nTake all of it with you, or delete it, whenever you like.\nEverything that is kept, and why →\nFree to start: bring in a draft and see what Foolscap finds. Writer, for a book you are working on, €12 a month; Author, for more than one, €29 a month.\nGet a free reading of your draft",
+      "source_type": "official",
+      "retrieved_at": "2026-12-07T09:57:01.125814Z"
+    },
+    {
+      "title": "Foolscap",
+      "url": "https://news.ycombinator.com/item?id=50559749",
+      "excerpt": "I'm not writing a book right now, but I love this idea. In general, I think many AI tools treat writing (or designing, or coding, or...) as a necessary evil we should eliminate. So the AI tool does it for you. Now that we're realizing the writing, coding, designing process is actually important and many of us enjoy them, these kinds of tools are great. AI tools that work with you and augment your process, but don't replace it.\nAnother (vibed/pre-release) app in this space is Fleshnote[0]. It's a large install, but has a similar write first, note second approach. The pentimento feature ('git for prose') is likely something we'll start seeing more in other authoring environments going ahead. https://fleshnote.org/\nthis is great, love seeing apps like this! also Foolscap a great name. (Fleshnote not so much lol)\nIt looks interesting, but I can't pause the video/animation. I see a lot of mouse movement and things opening and closing, but it's too fast (for my old eyes, at least).\nI’m writing a book at the moment. But not a storybook, more a teach-yourself-the-basis-of… kind of book. Is this tool any good for these kinds of text?",
+      "source_type": "community",
+      "retrieved_at": "2026-12-07T09:57:02.378382Z"
+    }
+  ],
+  "verified_facts": [
+    "Foolscap 是一个写作应用，会读取用户正在写的书稿并提取结构信息，包括人物、想法、线索和未收束的悬念。",
+    "Foolscap 明确声明它从不替用户写作或改写书稿中的任何文字。",
+    "Foolscap 支持导入 Word、Scrivener、Google Docs（.docx）、Markdown 以及整个 Obsidian vault 的草稿。",
+    "Foolscap 会标出跨章节不一致的事实、提出后未收束的线索、读者可能卡住的段落以及人物身份，并指向用户原文。",
+    "用户可以对 Foolscap 标出的点选择采纳、搁置或标记为有意为之。",
+    "Foolscap 声明用户写作内容加密存储，不会被用于训练 AI，Foolscap 员工不阅读用户内容。",
+    "Foolscap 提供将书稿设为私有的选项，设为私有后不会向任何 AI 发送书稿内容。",
+    "Foolscap 提供免费起步层；Writer 套餐为每本书每月 12 欧元，Author 套餐为多本书每月 29 欧元。",
+    "官网展示了以《巴斯克维尔的猎犬》为例的三条识别结果：事实不一致、狗从未被描述、'running' 的重复。",
+    "Hacker News 讨论中，有用户称赞这种增强而非替代创作过程的 AI 工具定位，并提到另一款类似应用 Fleshnote。",
+    "Hacker News 讨论中，有用户反馈官网视频/动画无法暂停、节奏过快。",
+    "Hacker News 讨论中，有用户询问该工具是否适用于非故事类的教学类书籍。"
+  ],
+  "open_questions": [
+    "Foolscap 提取结构、检测不一致的实际准确率和误报率如何，尚无独立评测数据。",
+    "'设为私有后不向任何 AI 发送内容'时，核心结构提取功能是否仍可用，官网未说明。",
+    "加密存储的具体实现方式、密钥管理方式以及第三方审计情况未披露。",
+    "对话式 agent 的具体能力边界（可执行哪些操作、是否可访问书稿全文）未详细说明。",
+    "免费层的具体额度限制（可导入字数、可分析次数）未说明。",
+    "对非虚构、教学类书籍的效果如何，官方与社区均无实证回答。",
+    "定理与证明依赖追踪功能目前处于何种完成度，是否可用，未说明。",
+    "除官方页面与 Hacker News 讨论外，缺少独立第三方评测或媒体报道的交叉验证。"
+  ],
+  "quality": "usable",
+  "collection_diagnostics": []
+}

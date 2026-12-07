@@ -1,0 +1,12 @@
+article_slug: "foolscap-ai-reader-not-writer"
+screenshots:
+  - screenshot_id: "foolscap-example"
+    filename: "01-foolscap-example.png"
+    required: true
+    source_kind: "product"
+    purpose: "展示 Foolscap 对《巴斯克维尔的猎犬》的结构分析结果，证明其只读反馈机制。"
+    capture: "截取官网示例页面中显示三条识别结果的部分，包括事实不一致、狗从未被描述、'running' 的重复，以及指向原文的标注。"
+    annotation: "可标注“只指出问题，不提供修改建议”。"
+    used_for:
+      - x
+      - xiaohongshu
