@@ -1,0 +1,97 @@
+[
+  {
+    "candidate_id": "dc620c0ab603a8a0",
+    "name": "Foolscap",
+    "url": "https://foolscap.works/",
+    "source": "Hacker News Show",
+    "summary": "Foolscap – a writing app that reads your book and never writes for you. People are scared of their ability to write and think atrophying, so I wondered: what if I built something that enhanced human creativity instead of destroying it by doing the thinking and writing for people? Foolscap is the result, or at least the first version of that idea that's fleshed out enough to share here. It reads as you write and picks out the structure: characters, ideas, threads, what's left hanging. You can respond to what it picks out, so there's a dialectic between the system and you as the writer. There's also an agent on the side, plugged into the same system, so you can ask about your book and fire off actions through conversation. It never writes into your work. The system can also follow theorems and proofs and string together their dependencies, but I haven't made that a focus yet. There's no Lean support, for example. If anyone's interested in that, I'd love to hear it. I want to build this by iterating with the people who use it: a tool that uses AI not to bypass the creative process, but to bring new tools to it. There's a free tier, and if you email hello@foolscap.works I'll send you a",
+    "hn_story_id": 50559749,
+    "published_at": "2026-11-19T13:21:20Z",
+    "discovered_at": "2026-12-07T09:56:48.011023Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 4,
+      "product_depth": 5,
+      "evidence": 4,
+      "total": 4.6,
+      "reason": "写作辅助工具，明确反'代写'定位，读取书稿抽取人物/线索/悬疑点并与作者形成辩证互动，机制清晰可拆，有免费层和可体验网页，非常适合作为AI PM作品集案例。"
+    }
+  },
+  {
+    "candidate_id": "347ef6e66648a298",
+    "name": "Keeping faces and features consistent across 24 AI-driven comic pages",
+    "url": "https://joonoo.art/create-comic",
+    "source": "Hacker News Show",
+    "summary": "Keeping faces and features consistent across 24 AI-driven comic pages. I created joonoo.art to turn family photos into picture books and comics. I was inspired to do it last summer because my granddaughter was very enthusiastic when I made up stories with her as the hero. It's been a major struggle to get it working consistently, though. It's hard enough to have ONE character be consistent in a series of images you create using image generation models like nano banana, but to maintain consistency of up to 4 main characters, all the side characters, the props (like dragons, submarines, spaceships, or what have you) throughout the book is a Herculean struggle! On top of that, I got really ambitious and wanted to do a worldwide launch supporting 24 languages - you can imagine the amount of testing it takes! It really buried me - especially as a side project. I nearly gave up on it. After I launched last year, I got a few orders and the customers who got the books (primarily in English in the U.S.) were happy, but I did not feel comfortable publicizing the product, so it languished. But then Fable came along and gave me hope. After a few months working with the great capabilities of Fa",
+    "hn_story_id": 50631791,
+    "published_at": "2026-11-24T17:53:53Z",
+    "discovered_at": "2026-12-07T09:56:48.012249Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 4,
+      "product_depth": 4,
+      "evidence": 3,
+      "total": 4.2,
+      "reason": "把家庭照片转成绘本/漫画，核心难点是多角色与道具跨24页一致性，产品机制明确且有真实用户反馈，适合分析一致性工程与多语言本地化取舍。"
+    }
+  },
+  {
+    "candidate_id": "e9a4a6a3bd5d01a2",
+    "name": "ClawdTime",
+    "url": "https://www.clawdtime.com/",
+    "source": "Hacker News Show",
+    "summary": "ClawdTime, a CUA agent for long tasks that FaceTimes you when stuck. I often use Codex/Claude for long-running tasks such as coding or video editing and hate it when it gets stuck while I’m away from my computer. I want a way to check in and operate my computer without being at my computer. So I built ClawdTime. It FaceTimes me whenever it needs my input or has something to show me, and it zooms into the relevant window. I can also FaceTime it and have it run tasks on my Mac while it shares the screen. All comments welcome!",
+    "hn_story_id": 50670940,
+    "published_at": "2026-11-27T19:52:07Z",
+    "discovered_at": "2026-12-07T09:56:48.012822Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 4,
+      "product_depth": 3,
+      "evidence": 2,
+      "total": 3.45,
+      "reason": "长任务CUA agent卡住时用FaceTime呼叫并缩放相关窗口，交互机制新颖，适合讨论人机协作中断设计，但证据偏少。"
+    }
+  },
+  {
+    "candidate_id": "f013d0870213fb27",
+    "name": "Venndetta",
+    "url": "https://trost.co/venndetta",
+    "source": "Hacker News Show",
+    "summary": "Venndetta, daily Venn diagram puzzles about real-world data. Hi HN - I made a small daily puzzle/trivia/real-world knowledge game where you have to drag the Venn diagram to match the data. It's a test of your intuition about real-world stats and data! Please check it out: https://trost.co/venndetta/ Every puzzle comes from a published source (Pew, Gallup, CDC, TRAC, etc.) with the link shown after you answer. The overlaps have to come from real cross-tabs or counts. Scoring is 40 pts for structure (which circles overlap, sit inside each other, or stay apart), 20 for circle sizes and 40 for region sizes. There are 4 new puzzles launched every day, and after the day's set you can play past puzzles in the archive. Progress stays in your browser. Candidate puzzles are researched by Claude agents, then each one is checked against its source by a separate agent. Feedback welcome!",
+    "hn_story_id": 50682432,
+    "published_at": "2026-11-28T21:47:13Z",
+    "discovered_at": "2026-12-07T09:56:48.012443Z",
+    "manual": false,
+    "score": {
+      "relevance": 3,
+      "novelty": 4,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.25,
+      "reason": "用真实统计数据做每日维恩图猜谜，Claude agent研究题目并由另一agent核对来源，机制有趣，但AI是幕后而非产品核心。"
+    }
+  },
+  {
+    "candidate_id": "756f108252ce7003",
+    "name": "Carry",
+    "url": "https://carry.md/",
+    "source": "Hacker News Show",
+    "summary": "Carry – Save every AI conversations as Markdown, in a folder you Own. Carry let's you automatically save your chats from Gemini, ChatGPT, Claude and Grok as Markdown in a local folder on you computer. You can easily search across all apps and handoff to other if needed with one click.",
+    "hn_story_id": 50637995,
+    "published_at": "2026-11-25T03:19:02Z",
+    "discovered_at": "2026-12-07T09:56:48.012122Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 3,
+      "evidence": 2,
+      "total": 3.2,
+      "reason": "把各AI对话自动存为本地Markdown并跨应用搜索，解决真实数据所有权痛点，机制清晰但证据偏少。"
+    }
+  }
+]
