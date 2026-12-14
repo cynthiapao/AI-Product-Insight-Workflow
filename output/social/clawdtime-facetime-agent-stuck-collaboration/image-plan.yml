@@ -1,0 +1,12 @@
+article_slug: "clawdtime-facetime-agent-stuck-collaboration"
+screenshots:
+  - screenshot_id: "website-home"
+    filename: "01-website-home.png"
+    required: true
+    source_kind: "product"
+    purpose: "展示 ClawdTime 的核心交互：代理在需要用户判断时发起 FaceTime 通话并共享屏幕。"
+    capture: "截取 ClawdTime 官网首页中展示 FaceTime 通话流程的部分，包括代理呼叫用户、屏幕共享和用户语音决策的界面。"
+    annotation: "可标注“Agent calls you when it needs you”等关键文案。"
+    used_for:
+      - x
+      - xiaohongshu

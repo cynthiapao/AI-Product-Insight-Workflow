@@ -1,0 +1,230 @@
+[
+  {
+    "candidate_id": "e9a4a6a3bd5d01a2",
+    "name": "ClawdTime",
+    "url": "https://www.clawdtime.com/",
+    "source": "Hacker News Show",
+    "summary": "ClawdTime, a CUA agent for long tasks that FaceTimes you when stuck. I often use Codex/Claude for long-running tasks such as coding or video editing and hate it when it gets stuck while I’m away from my computer. I want a way to check in and operate my computer without being at my computer. So I built ClawdTime. It FaceTimes me whenever it needs my input or has something to show me, and it zooms into the relevant window. I can also FaceTime it and have it run tasks on my Mac while it shares the screen. All comments welcome!",
+    "hn_story_id": 50670940,
+    "published_at": "2026-11-27T19:52:07Z",
+    "discovered_at": "2026-12-14T15:49:21.021508Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 5,
+      "product_depth": 4,
+      "evidence": 3,
+      "total": 4.45,
+      "reason": "ClawdTime 是长任务CUA代理，在卡住时通过FaceTime主动联系用户并共享屏幕，形成远程人机协作闭环，产品机制新颖且可拆解，适合AI PM作品集。"
+    }
+  },
+  {
+    "candidate_id": "30bb02e9764d534e",
+    "name": "Frostbyte",
+    "url": "https://getfrostbyte.dev/?via=hn",
+    "source": "Hacker News Show",
+    "summary": "Frostbyte – A lightweight Linear alternative for you and Claude Code. Hi HN! I'm Thomas. I've been triyng to build and plan apps since I was 13 (I'm 22 now). I've tried using Trello, Notion, Linear and a few other tools, but none of them have really helped me turn my thoughts into something real. So, for the last 12 months I've been building Frostbyte to solve my own problem. Most of my code now is written by Claude or Codex. Last year, I kept my plan/vision in local markdown files that were stored in the repo. This worked for a while, but it got confusing for me rather quickly. I couldn't easily corrolate my plan to any product feedback, and I needed something more visual that would update as I worked (I need to review whatever the agent is doing). Frostbyte is a leaner take on Linear and Jira, where your agent works from and manages the product plan alongisde you and anyone else in your team. It connects via MCP, with plugins for Claude Code, Codex, Cursor and other agents. At the start of a session the agent reads any active task, the active release currently in development and any decisions it's made along the way, and update's them as it goes. The biggest improvment I've found",
+    "hn_story_id": 50802246,
+    "published_at": "2026-12-07T23:38:36Z",
+    "discovered_at": "2026-12-14T15:49:21.020479Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 4,
+      "product_depth": 4,
+      "evidence": 4,
+      "total": 4.35,
+      "reason": "Frostbyte 是面向产品团队与AI编程代理协作的项目管理工具，通过MCP让代理读取和更新任务、发布与决策，形成可拆解的代理协作机制，适合AI PM作品集分析。"
+    }
+  },
+  {
+    "candidate_id": "347ef6e66648a298",
+    "name": "Keeping faces and features consistent across 24 AI-driven comic pages",
+    "url": "https://joonoo.art/create-comic",
+    "source": "Hacker News Show",
+    "summary": "Keeping faces and features consistent across 24 AI-driven comic pages. I created joonoo.art to turn family photos into picture books and comics. I was inspired to do it last summer because my granddaughter was very enthusiastic when I made up stories with her as the hero. It's been a major struggle to get it working consistently, though. It's hard enough to have ONE character be consistent in a series of images you create using image generation models like nano banana, but to maintain consistency of up to 4 main characters, all the side characters, the props (like dragons, submarines, spaceships, or what have you) throughout the book is a Herculean struggle! On top of that, I got really ambitious and wanted to do a worldwide launch supporting 24 languages - you can imagine the amount of testing it takes! It really buried me - especially as a side project. I nearly gave up on it. After I launched last year, I got a few orders and the customers who got the books (primarily in English in the U.S.) were happy, but I did not feel comfortable publicizing the product, so it languished. But then Fable came along and gave me hope. After a few months working with the great capabilities of Fa",
+    "hn_story_id": 50631791,
+    "published_at": "2026-11-24T17:53:53Z",
+    "discovered_at": "2026-12-14T15:49:21.021104Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 4,
+      "product_depth": 4,
+      "evidence": 4,
+      "total": 4.35,
+      "reason": "joonoo.art 将家庭照片转化为多页漫画/绘本，核心挑战是多角色与道具在24页中的一致性，产品机制明确且有真实用户反馈，适合作为AIGC创作流程案例。"
+    }
+  },
+  {
+    "candidate_id": "eca06a878daf57ab",
+    "name": "Minimail",
+    "url": "https://github.com/riseandignite/minimail",
+    "source": "Hacker News Show",
+    "summary": "Minimail – A Gmail client for multiple accounts and AI agents. I have multiple Gmail accounts and got tired of Spark upselling me AI features. So I decided to build my own email client. It runs locally, uses my Claude Code subscription and connects to Claude/Codex when I need them. It's free and open source. How I use it: 1. All my Gmail accounts sit in one inbox 2. From time to time I ask Claude or Codex to read, draft or send something over MCP 3. Claude CLI does summaries, tags, drafts and auto-spam 4. Unsubscribe from promotions and marketing email in one click, snooze things, view mail as plain text and keep images off, so senders don't know I opened it What it can't, yet: 1. It's local, so no mobile support 2. Gmail only 3. No local models support. AI features use Claude CLI, so that text goes to Anthropic You can run a quick demo without connecting anything: \"bun i && bun run demo\". If you want to use it after, you have to create a Google Cloud OAuth client to connect Gmail, takes under 5 minutes. I know that many spend hours in email every day and want to optimize/automate different things. I see Minimail as a primitive or starting point for others to build on. So fork it a",
+    "hn_story_id": 50807502,
+    "published_at": "2026-12-08T12:47:36Z",
+    "discovered_at": "2026-12-14T15:49:21.020577Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 4,
+      "evidence": 3,
+      "total": 3.6,
+      "reason": "Minimail 是本地Gmail客户端，集成Claude/Codex通过MCP处理邮件，有明确的AI辅助邮件工作流，但本地运行、仅Gmail等限制影响普适性。"
+    }
+  },
+  {
+    "candidate_id": "f013d0870213fb27",
+    "name": "Venndetta",
+    "url": "https://trost.co/venndetta",
+    "source": "Hacker News Show",
+    "summary": "Venndetta, daily Venn diagram puzzles about real-world data. Hi HN - I made a small daily puzzle/trivia/real-world knowledge game where you have to drag the Venn diagram to match the data. It's a test of your intuition about real-world stats and data! Please check it out: https://trost.co/venndetta/ Every puzzle comes from a published source (Pew, Gallup, CDC, TRAC, etc.) with the link shown after you answer. The overlaps have to come from real cross-tabs or counts. Scoring is 40 pts for structure (which circles overlap, sit inside each other, or stay apart), 20 for circle sizes and 40 for region sizes. There are 4 new puzzles launched every day, and after the day's set you can play past puzzles in the archive. Progress stays in your browser. Candidate puzzles are researched by Claude agents, then each one is checked against its source by a separate agent. Feedback welcome!",
+    "hn_story_id": 50682432,
+    "published_at": "2026-11-28T21:47:13Z",
+    "discovered_at": "2026-12-14T15:49:21.021296Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 4,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.6,
+      "reason": "Venndetta 用真实统计数据做维恩图每日谜题，有AI代理研究题目和校验来源的机制，兼具教育与游戏性，但AI产品深度有限。"
+    }
+  },
+  {
+    "candidate_id": "0d7ec54d1b62bc7f",
+    "name": "Search Live adds new visual responses for your voice conversations.",
+    "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live",
+    "source": "Google AI Blog",
+    "summary": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/SearchLive_socialshare.max-600x600.format-webp.webp\">Google Search Live now delivers visual responses to support voice conversations. Get the details.",
+    "hn_story_id": null,
+    "published_at": "2026-12-10T17:00:00Z",
+    "discovered_at": "2026-12-14T15:49:21.516766Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 4,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.6,
+      "reason": "Google Search Live 为语音对话增加视觉响应，是搜索产品的多模态交互升级，面向普通用户，机制可分析，但属于大公司产品更新。"
+    }
+  },
+  {
+    "candidate_id": "ba8257cd16185664",
+    "name": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+    "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search",
+    "source": "Google AI Blog",
+    "summary": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/1920x1080_Holiday_Sweaters.max-600x600.format-webp.webp\">Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.",
+    "hn_story_id": null,
+    "published_at": "2026-12-08T17:00:00Z",
+    "discovered_at": "2026-12-14T15:49:21.517016Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 4,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.6,
+      "reason": "Google Search 集成 Nano Banana 3 图像创建与编辑，支持逐步编辑和透明背景，是AIGC在搜索场景的应用，但属于公司产品更新。"
+    }
+  },
+  {
+    "candidate_id": "27c85f60d258e280",
+    "name": "We’re co-designing an AI research assistant for policymakers.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research",
+    "source": "Google AI Blog",
+    "summary": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/01_Body_Photo_-_Policy_Compass_.max-600x600.format-webp.webp\">Google is co-designing Policy Compass, an AI assistant to help policymakers test draft policies in South Africa. Get the details.",
+    "hn_story_id": null,
+    "published_at": "2026-12-09T17:00:00Z",
+    "discovered_at": "2026-12-14T15:49:21.516960Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 4,
+      "product_depth": 3,
+      "evidence": 2,
+      "total": 3.45,
+      "reason": "Policy Compass 是面向政策制定者的AI研究助手，用于测试政策草案，属于B端行业应用，但公开细节有限，证据不足。"
+    }
+  },
+  {
+    "candidate_id": "3ee3fcc4e7861458",
+    "name": "Web app to practice piano from a MIDI file",
+    "url": "https://piano.alexitc.com/",
+    "source": "Hacker News Show",
+    "summary": "Web app to practice piano from a MIDI file. While learning to play piano, I have tried a few apps that allow connecting it to get live feedback. This is fun but most apps have subscriptions involved with a limited song list + inconsistent features. I wanted to build one of these for a long time but never had the time, I tried AI to see how far I can go and I'm very happy with the result. This works by selecting a MIDI file as input, showing falling notes over a piano (like Synthesia but on the web). The most helpful feature is looping over a section which can be controlled by the piano itself (to restart the loop). This has been super helpful that I'm planning to add more shortcuts. The app includes a few experiments like a sight-reading practice mode, and a song library that reads a local folder of MIDI files and cover images. The main limitation is that Web MIDI needs Chrome. The UI also has too many controls. Links: - 90s Demo video: https://youtu.be/PszlmVDgZvo - Source: https://github.com/AlexITC/piano-practice-app Feedback welcome. Edit: - Since I posted I got extra shortcuts not shown in the demo to deal with loops (UI now shows these). - I got great MIDI files for trying fr",
+    "hn_story_id": 50699112,
+    "published_at": "2026-11-30T12:49:23Z",
+    "discovered_at": "2026-12-14T15:49:21.020901Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.35,
+      "reason": "钢琴练习Web应用支持MIDI文件、循环练习和视奏模式，是教育类AI辅助工具，但AI成分较弱，更偏传统交互工具。"
+    }
+  },
+  {
+    "candidate_id": "756f108252ce7003",
+    "name": "Carry",
+    "url": "https://carry.md/",
+    "source": "Hacker News Show",
+    "summary": "Carry – Save every AI conversations as Markdown, in a folder you Own. Carry let's you automatically save your chats from Gemini, ChatGPT, Claude and Grok as Markdown in a local folder on you computer. You can easily search across all apps and handoff to other if needed with one click.",
+    "hn_story_id": 50637995,
+    "published_at": "2026-11-25T03:19:02Z",
+    "discovered_at": "2026-12-14T15:49:21.020973Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.35,
+      "reason": "Carry 自动将多个AI对话保存为本地Markdown，解决对话资产沉淀与迁移问题，机制清晰但功能相对单一。"
+    }
+  },
+  {
+    "candidate_id": "e91132bc15c3fe67",
+    "name": "Pippin",
+    "url": "https://pippin.chat/",
+    "source": "Hacker News Show",
+    "summary": "Pippin – Message your agents from any device. Hi guys, Made a quick way of messaging your agents when you're out and about. You can create a room, then copy and paste the message to your agent (which will read the protocol). It then gives you a QR code to scan with your phone/tablet. It's free, no account is needed and it's end-to-end encrypted. Let me know if you have any issues or questions. Thanks, Chris",
+    "hn_story_id": 50680411,
+    "published_at": "2026-11-28T18:17:58Z",
+    "discovered_at": "2026-12-14T15:49:21.020773Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.35,
+      "reason": "Pippin 允许从任意设备通过二维码与AI代理通信，解决移动场景下代理交互问题，机制简单但实用。"
+    }
+  },
+  {
+    "candidate_id": "e19186d5a4a14c69",
+    "name": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+    "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics",
+    "source": "Google AI Blog",
+    "summary": "<img src=\"https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Trends_and_Holiday_Google_Analy.max-600x600.format-webp.webp\">Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.",
+    "hn_story_id": null,
+    "published_at": "2026-12-08T17:00:00Z",
+    "discovered_at": "2026-12-14T15:49:21.517074Z",
+    "manual": false,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 3,
+      "evidence": 3,
+      "total": 3.35,
+      "reason": "Google Analytics 的 Ask Advisor 提供对话式Gemini洞察，帮助营销人员诊断年度表现，属于B端营销分析应用，但属于大公司功能更新。"
+    }
+  }
+]

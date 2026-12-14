@@ -1,0 +1,59 @@
+{
+  "candidate": {
+    "candidate_id": "e9a4a6a3bd5d01a2",
+    "name": "ClawdTime",
+    "url": "https://www.clawdtime.com/",
+    "source": "Hacker News Show",
+    "summary": "ClawdTime, a CUA agent for long tasks that FaceTimes you when stuck. I often use Codex/Claude for long-running tasks such as coding or video editing and hate it when it gets stuck while I’m away from my computer. I want a way to check in and operate my computer without being at my computer. So I built ClawdTime. It FaceTimes me whenever it needs my input or has something to show me, and it zooms into the relevant window. I can also FaceTime it and have it run tasks on my Mac while it shares the screen. All comments welcome!",
+    "hn_story_id": 50670940,
+    "published_at": "2026-11-27T19:52:07Z",
+    "discovered_at": "2026-12-14T15:49:21.021508Z",
+    "manual": false,
+    "score": {
+      "relevance": 5,
+      "novelty": 5,
+      "product_depth": 4,
+      "evidence": 3,
+      "total": 4.45,
+      "reason": "ClawdTime 是长任务CUA代理，在卡住时通过FaceTime主动联系用户并共享屏幕，形成远程人机协作闭环，产品机制新颖且可拆解，适合AI PM作品集。"
+    }
+  },
+  "evidence": [
+    {
+      "title": "ClawdTime: a computer use agent you can FaceTime. Built on Chert.",
+      "url": "https://www.clawdtime.com/",
+      "excerpt": "ClawdTime: a computer use agent you can FaceTime. Built on Chert.\nClawdTime: a computer use agent you can FaceTime.\nGive your Mac a task. ClawdTime works across your apps and browser. When the work needs your judgment, bring it into a call.\nFree · macOS 14 or later · Apple silicon ·\nOr paste this in Terminal:\ncurl -fsSL https://www.clawdtime.com/\nOr ask your coding agent to install it:\nfor your coding agent\nInstall ClawdTime on this Mac. ClawdTime is a computer use agent. It uses the apps and the browser on this Mac for me. 1. Check that this Mac has Apple silicon and macOS 14 or later. If it does not, stop and tell me. 2. Run this command in your shell. It installs ClawdTime and does not start the setup: curl -fsSL https://www.clawdtime.com/install.sh | CLAWDTIME_NO_ONBOARD=1 sh 3. Do not run clawdtime onboard or clawdtime keys yourself. Never ask me for a key. 4. Tell me to open Terminal and run this command there: clawdtime onboard If the installer printed a command that adds clawdtime to PATH, tell me to run that command first. The setup asks for my model key at a hidden prompt. It also asks for macOS permissions that only I can give.\nClawdTime does it on your Mac.\nClick the mascot to open the chat. Type, or press Talk and speak. Your next words change the task.\nFind a phone case on shop.example and put it in the cart.\nIt uses your apps for you.\nIt opens apps, clicks, types and reads the screen. An orange cursor shows each move before it acts.\nOpen Stonepad and make a note: call the dentist on Monday.\nIt calls you when it needs you.\nWhen a task needs your yes or your sign-in, it can call your phone and ask. A missed call is never a yes.\nPlace the order on shop.example? It costs 48 dollars. Say yes or no.\nIt also does a task at a set time, such as “every morning at 9, check my inbox and tell me what is new”. It remembers what you tell it when you turn memory on. Phone calls are a preview: today they need a phone number from Chert and the\nClawdTime works on a Mac, then calls its owner on FaceTime.\n. Play loads the YouTube player.\nTwo ways to install.\nSetup asks for a model key and two Mac permissions. It shows you each step.\nNo Terminal. Everything it needs is inside the app.\nDrag it to Applications. Open it.\nFollow the setup. Then click the mascot and ask.\nThe app is signed and notarized by Apple.\nFor Terminal users. It installs for you only, with no sudo. You do not need Node, Git or Xcode.\nPaste the command. Press Return.\nAnswer the setup questions. Then click the mascot and ask.\ncurl -fsSL https://www.clawdtime.com/\nRun it again to update. Your settings and keys stay.\nYou need a Mac with Apple silicon and macOS 14 or later, and a key from a model provider, such as OpenAI or Anthropic.\nRead the setup guide\nYou can always stop it.\nIt asks before it pays or deletes.\nIt asks you first before it pays, or deletes something for good. It also asks before it sends or posts, unless you asked for that.\nYour passwords stay with you.\nYou type them on the Mac. ClawdTime never asks for one.\nYou can stop it at any time.\nPress Stop in the bar at the top of the screen, hold Escape, or say “stop”.\nNo screen recordings.\nPictures of the screen go only to the model provider that you chose. ClawdTime never saves them to disk.\nWhat leaves your Mac\nIt works with your coding agents.\nClawdTime lists the Claude Code and Codex sessions on your Mac, and shows which one waits for you. Answer their permission requests from the chat. Ask it to start a coding session for a job, such as “fix the failing checkout test”.\nLet your coding agent give tasks to ClawdTime.\nGive this prompt to Claude Code or Codex. It shows the agent how to use\nthat gives tasks to ClawdTime\nClawdTime runs on this Mac. It is a computer use agent. It uses the apps and the browser on this Mac for me. To give ClawdTime a task, run this in your shell: clawdtime chat \"TASK\" For example: clawdtime chat \"Open Stonepad and make a note: buy milk.\" ClawdTime answers in the shell. It can use the screen to do the task. To see the coding agent sessions on this Mac, and which one waits for an answer, run: clawdtime agents To see every command, run: clawdtime help Give ClawdTime one task at a time. If a command fails, show me its output. Never ask me for a key. Now run clawdtime agents once, to check that the command works. If your shell does not find clawdtime, use the full path: /Applications/ClawdTime.app/Contents/Resources/runtime/bin/clawdtime\nA Mac with Apple silicon and macOS 14 or later. A key from a model provider, such as OpenAI, Anthropic or Google Gemini. Voice uses an OpenAI key.\nClawdTime is free to download and use. You pay your model provider for what you use. We plan to offer paid plans for phone calls.\nWhich models can it use?\nOpenAI, Anthropic, Google Gemini, Mistral, Groq, OpenRouter and more, or your own endpoint. You choose in Settings.\nFor each action, your request and a picture of the screen go to the model provider that you chose. Your passwords stay o",
+      "source_type": "official",
+      "retrieved_at": "2026-12-14T15:49:44.836390Z"
+    },
+    {
+      "title": "ClawdTime",
+      "url": "https://news.ycombinator.com/item?id=50670940",
+      "excerpt": "This sounds like a really promising premise. But what does the FaceTime screen show? Is it basically screen share from desktop to phone? Do we have to host the FaceTime ourselves? I could see various use cases in ML for this if it’s properly implemented.\nThis feels like an important step towards https://vgel.me/doodles/claude-gets-a-body-1/\nI think you nailed it with giving it screen share capabilities, I've seen voice calling stuff before but it always felt noisy to me because I need to \"see\" what it did. Nice work!\nThe project formerly known as ClawdBot eventually got a letter from Anthropic and had to change their name. I think that's as something to keep in mind.\nClaude Code can do this via remote control in the session. I get a push notification on my phone when Claude needs to ask me something or when a task is completed and needs a next step. The interface is usually list of options I can choose from. And I can get artifacts from the session to preview work directly on my phone. https://code.claude.com/docs/en/remote-control#interactive-s...",
+      "source_type": "community",
+      "retrieved_at": "2026-12-14T15:49:45.197881Z"
+    }
+  ],
+  "verified_facts": [
+    "ClawdTime 被描述为可在 Mac 上使用的 computer use agent，可跨应用和浏览器执行任务。",
+    "官方页面称任务需要用户判断时，ClawdTime 可致电用户手机询问，并注明未接来电不视为同意。",
+    "官方页面称 ClawdTime 在付款或永久删除前会先询问用户；发送或发布前也会询问，除非用户已要求执行。",
+    "官方页面称用户可随时停止 ClawdTime，方式包括点击顶部栏的 Stop、按住 Escape 或说 stop。",
+    "官方页面称 ClawdTime 不会保存屏幕截图到磁盘，屏幕图片只发送给用户选择的模型提供商。",
+    "官方页面称 ClawdTime 需要 Apple silicon Mac、macOS 14 或更高版本，以及来自 OpenAI、Anthropic 等模型提供商的密钥。",
+    "官方页面称 ClawdTime 可列出本机 Claude Code 和 Codex 会话，并显示哪个会话在等待用户回答。",
+    "官方页面称 ClawdTime 免费下载和使用，用户需向模型提供商支付使用费用，并计划为电话功能提供付费方案。",
+    "官方页面称电话功能目前是预览功能，需要来自 Chert 的电话号码。",
+    "Hacker News 评论者询问 FaceTime 画面是否基本是桌面到手机的屏幕共享，以及是否需要自行托管 FaceTime。"
+  ],
+  "open_questions": [
+    "FaceTime 通话的具体实现方式是什么，是否确为桌面到手机的屏幕共享，以及是否需要用户自行托管 FaceTime？",
+    "电话功能当前需要 Chert 电话号码，其可用范围、费用和正式上线时间是什么？",
+    "ClawdTime 的屏幕共享、远程操作和通话功能在真实长任务中的可靠性如何？",
+    "ClawdTime 与 Claude Code 远程控制等现有方案相比，实际差异和优势是什么？",
+    "ClawdTime 的隐私与安全边界是否经过独立验证，尤其是屏幕图片发送给模型提供商后的处理方式？",
+    "ClawdTime 是否已有独立用户评价、第三方评测或实际使用数据？"
+  ],
+  "quality": "usable",
+  "collection_diagnostics": []
+}
