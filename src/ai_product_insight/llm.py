@@ -73,6 +73,16 @@ class OfflineDemoLLM:
 
     def generate_json(self, system: str, user: str) -> dict[str, Any]:
         data = json.loads(user)
+        if "[ANGLE]" in system:
+            return {
+                "reader_problem": "用户需要理解任务执行过程并减少重复操作和等待。",
+                "primary_mechanism": "将任务拆成可观察、可交接的步骤，让系统接管重复工作。",
+                "task_changes": ["用户原先逐步整理信息；产品汇总过程；用户核对关键结果。"],
+                "supporting_mechanisms": ["保留适合任务风险的控制节点"],
+                "evidence_urls": [data["evidence"][0]["url"]],
+                "author_lens": data.get("author_notes", ""),
+                "boundaries": ["离线样例不能验证真实使用效果。"],
+            }
         if "[SCOUT]" in system:
             assessments = []
             for index, candidate in enumerate(data["candidates"]):

@@ -15,6 +15,11 @@ from .sources import FetchError, FetchedPage, HttpFetcher, classify_source_type,
 OFFICIAL_SOURCE_TYPES = {"official", "release"}
 INDEPENDENT_SOURCE_TYPES = {"community", "report"}
 RESEARCH_LINK_TERMS = {
+    "/agents": 0,
+    "/ai-sre": 0,
+    "/product": 1,
+    "/platform": 1,
+    "workflow": 1,
     "changelog": 0,
     "release": 0,
     "what's new": 0,
@@ -160,9 +165,27 @@ def _rank_official_links(parser: _ResearchPageParser, base_url: str) -> list[str
     return [url for _, url in ranked]
 
 
+def _diverse_official_links(parser: _ResearchPageParser, base_url: str, limit: int = 4) -> list[str]:
+    ranked = _rank_official_links(parser, base_url)
+    chosen, seen = [], set()
+    for url in ranked:
+        path = urlsplit(url).path.casefold()
+        bucket = ("release" if any(t in path for t in ("changelog", "release", "updates"))
+                  else "docs" if any(t in path for t in ("docs", "guide", "documentation"))
+                  else "product")
+        if bucket not in seen:
+            chosen.append(url)
+            seen.add(bucket)
+    return (chosen + [url for url in ranked if url not in chosen])[:limit]
+
+
 def _evidence_from_html(name: str, url: str, html_text: str, source_type: str) -> EvidenceItem | None:
     parser = _parse_page(html_text)
-    excerpt = "\n".join(parser.parts)[:5000]
+    # Prefer the page body to navigation copy, while retaining the full parser
+    # elsewhere for discovering official links.
+    main = re.search(r"<main\b[^>]*>(.*?)</main\s*>", html_text, re.I | re.S)
+    body = _parse_page(main.group(1)) if main else parser
+    excerpt = "\n".join(body.parts or parser.parts)[:5000]
     if len(excerpt) < 20:
         return None
     return EvidenceItem(
@@ -469,7 +492,7 @@ def _deduplicate_evidence(items: list[EvidenceItem], max_items: int) -> list[Evi
 def collect_research_evidence(
     candidate: ProductCandidate,
     fetcher: HttpFetcher,
-    max_items: int = 5,
+    max_items: int = 7,
 ) -> EvidenceCollection:
     items: list[EvidenceItem] = []
     errors: list[str] = []
@@ -539,7 +562,7 @@ def collect_research_evidence(
             items.append(linked_evidence)
 
     if primary_parser is not None and official_url:
-        for related_url in _rank_official_links(primary_parser, official_url)[:2]:
+        for related_url in _diverse_official_links(primary_parser, official_url):
             try:
                 related_page = _fetch_page(fetcher, related_url)
                 if not _same_product_site(official_url, related_page.url):

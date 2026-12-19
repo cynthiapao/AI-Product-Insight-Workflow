@@ -65,6 +65,7 @@ class ProductCandidate(StrictModel):
     discussion_comments: int = Field(default=0, ge=0)
     published_at: datetime | None = None
     discovered_at: datetime = Field(default_factory=utc_now)
+    author_notes: str = Field(default="", max_length=8000)
     manual: bool = False
     score: CandidateScore | None = None
 
@@ -132,7 +133,18 @@ class DesignPattern(StrictModel):
     applies_when: str = Field(min_length=10, max_length=300)
 
 
+class EditorialAngle(StrictModel):
+    reader_problem: str = Field(min_length=10, max_length=400)
+    primary_mechanism: str = Field(min_length=10, max_length=400)
+    task_changes: list[str] = Field(min_length=1, max_length=5)
+    supporting_mechanisms: list[str] = Field(default_factory=list, max_length=3)
+    evidence_urls: list[HttpUrl] = Field(min_length=1, max_length=8)
+    author_lens: str = Field(default="", max_length=1000)
+    boundaries: list[str] = Field(min_length=1, max_length=5)
+
+
 class ProductInsight(StrictModel):
+    editorial_angle: EditorialAngle | None = None
     one_line: str = Field(min_length=20, max_length=180)
     core_mechanism: str = Field(min_length=40, max_length=800)
     why_it_works: str = Field(min_length=40, max_length=800)
@@ -162,6 +174,7 @@ class ArticleDraft(StrictModel):
         max_length=300,
         description="面向 AI 产品经理的一段简洁产品启示",
     )
+    author_notes: str = Field(default="", max_length=8000)
     sources: list[EvidenceItem] = Field(min_length=1)
     review_status: Literal["draft", "approved"] = "draft"
     generated_at: datetime = Field(default_factory=utc_now)
