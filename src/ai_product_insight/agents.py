@@ -39,6 +39,7 @@ from .prompts import (
 )
 from .research import collect_research_evidence, has_required_evidence_mix, missing_evidence_requirements
 from .sources import HttpFetcher
+from .quality_review import QualityReviewer
 
 
 SCORE_FIELDS = ("relevance", "novelty", "product_depth", "evidence", "total", "reason")
@@ -734,3 +735,4 @@ class AgentCrew:
     analyst: InsightAgent
     editor: EditorAgent
     social: SocialRepurposeAgent | None = None
+    reviewer: QualityReviewer | None = None

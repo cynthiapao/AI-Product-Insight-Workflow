@@ -21,6 +21,7 @@ from .models import (
     RunReport,
 )
 from .render import write_outputs
+from .quality_review import EditorialReviewError
 from .social import write_social_outputs
 
 
@@ -98,6 +99,14 @@ class InsightPipeline:
                     self._write_json(checkpoint_dir / f"03-editorial-angle-{candidate.candidate_id}.json", insight.editorial_angle)
                 self._write_json(checkpoint_dir / f"04-insight-{candidate.candidate_id}.json", insight)
                 article = self.crew.editor.draft(research, insight)
+                if self.crew.reviewer:
+                    try:
+                        article = self.crew.reviewer.article(article, insight, [research],
+                            checkpoint_dir / f"06-article-review-{candidate.candidate_id}.json")
+                    except EditorialReviewError as exc:
+                        report.status = "partial"
+                        report.errors.append(f"{candidate.name}: {exc}")
+                        continue
                 self._write_article_and_social(
                     article,
                     report,
@@ -176,6 +185,10 @@ class InsightPipeline:
                 insight = self.crew.analyst.compare(brief, research_results, clarification)
                 self._write_json(checkpoint_dir / "04-comparison-insight.json", insight)
                 article = self.crew.editor.draft_comparison(brief, research_results, insight, clarification)
+                if self.crew.reviewer:
+                    article = self.crew.reviewer.article(article, insight, research_results,
+                        checkpoint_dir / "06-article-review.json", author_context={"notes": brief.notes,
+                            "clarification": clarification.model_dump(mode="json")})
                 self._write_article_and_social(article, report, checkpoint_dir / "05-social.json")
                 if len(usable) < len(brief.products):
                     report.status = "partial"
@@ -199,6 +212,9 @@ class InsightPipeline:
             return
         try:
             social = self.crew.social.draft(article)
+            if self.crew.reviewer:
+                social = self.crew.reviewer.social(social, article,
+                    social_checkpoint.with_name(social_checkpoint.stem + "-review.json"))
             self._write_json(social_checkpoint, social)
             social_paths = write_social_outputs(social, self.social_output_dir, self.assets_dir)
             report.outputs.extend(str(path) for path in social_paths)
