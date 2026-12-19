@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "config/**"
       - "tests/**"
       - "pyproject.toml"
       - ".github/workflows/**"

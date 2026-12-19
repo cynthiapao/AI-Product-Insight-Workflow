@@ -7,12 +7,22 @@ from pathlib import Path
 from pydantic import BaseModel, Field, HttpUrl
 
 
+class WatchedProduct(BaseModel):
+    name: str
+    url: HttpUrl
+    official_domains: list[str] = Field(min_length=1)
+
+
 class SourceConfig(BaseModel):
     name: str
     kind: str
     url: HttpUrl
     enabled: bool = True
     limit: int = Field(default=10, ge=1, le=50)
+    products: list[WatchedProduct] = Field(default_factory=list)
+    lookback_days: int = Field(default=21, ge=1, le=90)
+    min_comments: int = Field(default=5, ge=0)
+    min_points: int = Field(default=0, ge=0)
 
 
 class WorkflowConfig(BaseModel):
@@ -22,6 +32,9 @@ class WorkflowConfig(BaseModel):
     research_candidate_limit: int = Field(default=8, ge=1, le=20)
     min_score: float = Field(default=3.1, ge=0, le=5)
     min_evidence_items: int = Field(default=1, ge=1, le=5)
+    prefer_adopted_apps: bool = False
+    product_cooldown_days: int = Field(default=56, ge=1, le=365)
+    emerging_window: int = Field(default=4, ge=2, le=12)
     application_product_only: bool = True
     application_categories: list[str] = Field(
         default_factory=lambda: [

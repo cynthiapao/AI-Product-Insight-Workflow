@@ -194,6 +194,10 @@ def _purpose_matches(candidate: ProductCandidate, text: str) -> bool:
 
 def _hit_matches_candidate(candidate: ProductCandidate, hit: dict[str, object], official_url: str | None = None) -> bool:
     target = str(hit.get("url") or "")
+    if official_url and candidate.announcement_url and candidate.official_domains:
+        # A configured parent-company domain is an explicit product alias, not a
+        # license to trust arbitrary search results on that company domain.
+        return bool(target) and canonicalize_url(target) == canonicalize_url(str(candidate.announcement_url))
     if official_url:
         # Once an identity is verified, do not switch brands on name similarity.
         return bool(target) and _same_product_site(official_url, target)
@@ -379,7 +383,12 @@ def _fetch_hackernews_evidence(candidate: ProductCandidate, fetcher: HttpFetcher
             # still points to the same product before treating comments as evidence.
             discussion_url = str(details.get("url") or "")
             discussion_title = str(details.get("title") or "")
-            if (not official_url or not _same_product_site(official_url, discussion_url)
+            matches_announcement = (
+                is_safe_public_url(discussion_url)
+                and bool(candidate.announcement_url and candidate.official_domains)
+                and canonicalize_url(discussion_url) == canonicalize_url(str(candidate.announcement_url))
+            )
+            if (not official_url or not (_same_product_site(official_url, discussion_url) or matches_announcement)
                     or not _name_mentioned(candidate.name, discussion_title)):
                 errors.append(f"HN discussion {object_id}: original story does not corroborate product identity")
                 continue
@@ -467,8 +476,9 @@ def collect_research_evidence(
     candidate_url = str(candidate.url)
     primary_parser: _ResearchPageParser | None = None
     hits: list[dict[str, object]] = []
-    if candidate.hn_story_id is not None and candidate.source == "Hacker News Show":
-        hits = [{"objectID": str(candidate.hn_story_id), "title": candidate.name, "url": candidate_url}]
+    if candidate.hn_story_id is not None and (candidate.source == "Hacker News Show" or candidate.announcement_url):
+        hits = [{"objectID": str(candidate.hn_story_id), "title": candidate.name,
+                 "url": str(candidate.announcement_url or candidate.url)}]
     else:
         try:
             hits = _search_hackernews(candidate, fetcher)
@@ -490,6 +500,24 @@ def collect_research_evidence(
             items.append(primary)
         else:
             errors.append("primary product page contained too little readable text")
+    if candidate.announcement_url and candidate.official_domains:
+        try:
+            announcement = _fetch_page(fetcher, str(candidate.announcement_url))
+            host = (urlsplit(announcement.url).hostname or "").lower()
+            if (any(host == d or host.endswith("." + d) for d in candidate.official_domains)
+                    and _name_mentioned(candidate.name, _plain_text(announcement.text))):
+                release = _evidence_from_html(candidate.name, announcement.url, announcement.text, "release")
+                if release:
+                    # Preserve the discovery permalink as the citation identity
+                    # after validating the final redirected page's ownership.
+                    release.url = candidate.announcement_url
+                    items.insert(0, release)
+                    # The release can corroborate identity when the app requires login.
+                    official_url = official_url or announcement.url
+            else:
+                errors.append("announcement redirected outside configured official domains or product identity")
+        except FETCH_ERRORS as exc:
+            errors.append(f"announcement fetch failed: {exc}")
     independent: EvidenceItem | None = None
     linked_pages = _verified_linked_pages(candidate, page, hits, fetcher, errors) if page and official_url else []
     try:

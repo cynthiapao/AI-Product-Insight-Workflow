@@ -58,6 +58,11 @@ class ProductCandidate(StrictModel):
     source: str = Field(min_length=1, max_length=80)
     summary: str = Field(default="", max_length=1200)
     hn_story_id: int | None = Field(default=None, ge=1)
+    market_segment: Literal["established", "emerging"] = "emerging"
+    announcement_url: HttpUrl | None = None
+    official_domains: list[str] = Field(default_factory=list)
+    discussion_points: int = Field(default=0, ge=0)
+    discussion_comments: int = Field(default=0, ge=0)
     published_at: datetime | None = None
     discovered_at: datetime = Field(default_factory=utc_now)
     manual: bool = False
@@ -71,7 +76,7 @@ class ProductCandidate(StrictModel):
     @model_validator(mode="after")
     def populate_id(self) -> "ProductCandidate":
         if not self.candidate_id:
-            raw = f"{self.name.casefold()}|{canonicalize_url(str(self.url))}"
+            raw = f"{self.name.casefold()}|{canonicalize_url(str(self.announcement_url or self.url))}"
             self.candidate_id = sha256(raw.encode("utf-8")).hexdigest()[:16]
         return self
 
@@ -85,7 +90,7 @@ class CandidateAssessment(StrictModel):
 
 class CandidateSelection(StrictModel):
     assessments: list[CandidateAssessment]
-    selected_ids: list[str] = Field(min_length=1, max_length=3)
+    selected_ids: list[str] = Field(default_factory=list, max_length=3)
 
 
 class EvidenceItem(StrictModel):
@@ -103,6 +108,8 @@ class EvidenceQuality(str, Enum):
 
 
 class ResearchPack(StrictModel):
+    adoption_evidence_urls: list[HttpUrl] = Field(default_factory=list, max_length=5)
+    update_evidence_urls: list[HttpUrl] = Field(default_factory=list, max_length=5)
     candidate: ProductCandidate
     evidence: list[EvidenceItem]
     verified_facts: list[str] = Field(default_factory=list, max_length=12)
@@ -112,6 +119,8 @@ class ResearchPack(StrictModel):
 
 
 class ResearchAnalysis(StrictModel):
+    adoption_evidence_urls: list[HttpUrl] = Field(default_factory=list, max_length=5)
+    update_evidence_urls: list[HttpUrl] = Field(default_factory=list, max_length=5)
     verified_facts: list[str] = Field(default_factory=list, max_length=12)
     open_questions: list[str] = Field(default_factory=list, max_length=8)
     quality: EvidenceQuality
