@@ -4,7 +4,7 @@ slug: "rootly-ai-incident-response-human-confirmation"
 summary: "Rootly 将 AI 集成到企业已有的协作工具中，辅助故障排查与人员协调，并将历史故障记录和复盘经验用于后续排查。"
 read_minutes: 5
 tags: "企业AI / 故障响应 / 协作流程"
-review_status: "draft"
+review_status: "approved"
 generated_at: "2026-12-19T05:36:42.643917+00:00"
 ---
 
@@ -14,7 +14,7 @@ generated_at: "2026-12-19T05:36:42.643917+00:00"
 
 ## 一句话看懂
 
-以前我在社媒上分享的 AI 产品，大多来自互联网和软件领域。进入实体行业后，我更能切身感受到故障对生产成本的影响。故障发生后，团队除了定位和修复问题，还需要考虑何时能够恢复正常生产。排查和恢复的时间越长，潜在的生产损失就越大。这也让我开始关注 Rootly，一款面向软件系统故障响应的产品。它在故障排查、人员协调和经验复用方面的设计，对生产制造也有借鉴意义。
+以前我分享的 AI 产品，大多来自互联网和软件领域。进入实体行业后，我更能切身感受到故障对生产成本的影响。故障发生后，团队除了定位和修复问题，还需要考虑何时能够恢复正常生产。排查和恢复的时间越长，潜在的生产损失就越大。这也让我开始关注 Rootly，一款面向软件系统故障响应的产品。它在故障排查、人员协调和经验复用方面的设计，对生产制造也有借鉴意义。
 
 ## 核心体验
 
@@ -71,4 +71,4 @@ Rootly 给我的启发，在于它将 AI 调查、人员协作和经验复用结
 - 官方介绍：[AI-native incident management platform | Rootly](https://rootly.com/)、[协作中的 Rootly Agents](https://rootly.com/agents)、[事件全流程与经验复用](https://rootly.com/why-rootly)、[AI SRE 的执行与权限边界](https://rootly.com/ai-sre-guide/guardrails)
 - 其他资料：[Rootly | Changelog](https://rootly.com/changelog)、[Generate insights from anywhere with Rootly's AI Agent.](https://rootly.com/changelog/let-the-rootly-ai-agent-take-more-off-your-plate)
 
-> 本文由自动化研究工作流生成初稿，发布前必须经过人工审核。
+> 本文基于公开产品资料及个人产品观察，经人工审核后发布。
