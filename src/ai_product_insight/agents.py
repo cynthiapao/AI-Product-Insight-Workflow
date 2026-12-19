@@ -23,6 +23,7 @@ from .models import (
     ResearchPack,
     SocialBundle,
     x_preflight_length,
+    canonicalize_url,
 )
 from .prompts import (
     ANALYST_SYSTEM,
@@ -140,7 +141,7 @@ def normalize_research_response(raw: dict[str, object]) -> dict[str, object]:
     if "quality" not in normalized and evidence_quality is not None:
         normalized["quality"] = evidence_quality
 
-    for field, max_items in (("verified_facts", 12), ("open_questions", 8)):
+    for field, max_items in (("verified_facts", 12), ("open_questions", 8), ("adoption_evidence_urls", 5), ("update_evidence_urls", 5)):
         items = normalized.get(field)
         if isinstance(items, list):
             normalized[field] = items[:max_items]
@@ -473,10 +474,13 @@ class ScoutAgent:
             "selection_policy": {
                 "application_product_only": self.config.application_product_only,
                 "allowed_categories": self.config.application_categories,
+                "prefer_adopted_apps": self.config.prefer_adopted_apps,
             },
         }
         raw_selection = self.llm.generate_json(SCOUT_SYSTEM, _json(payload))
         selection = CandidateSelection.model_validate(normalize_scout_response(raw_selection))
+        if not selection.selected_ids:
+            return []
         scores = {item.candidate_id: item.score for item in selection.assessments}
         application_fit = {item.candidate_id: item.application_fit for item in selection.assessments}
         for candidate in candidates:
@@ -496,7 +500,13 @@ class ScoutAgent:
         primary.sort(key=lambda item: selected_order[item.candidate_id])
         fallbacks = [item for item in eligible if item.candidate_id not in selected_order]
         research_limit = max(self.config.select_count, self.config.research_candidate_limit)
-        return (primary + fallbacks)[:research_limit]
+        ordered = primary + fallbacks
+        if self.config.prefer_adopted_apps:
+            ordered.sort(key=lambda c: c.market_segment != "established")
+            emerging = [c for c in ordered if c.market_segment == "emerging"]
+            if emerging and len(ordered) > research_limit:
+                return ordered[:research_limit - 1] + emerging[:1]
+        return ordered[:research_limit]
 
 
 class ResearchAgent:
@@ -545,6 +555,20 @@ class ResearchAgent:
         }
         raw_analysis = self.llm.generate_json(RESEARCH_SYSTEM, _json(payload))
         analysis = ResearchAnalysis.model_validate(normalize_research_response(raw_analysis))
+        if require_evidence_mix and self.config.prefer_adopted_apps:
+            official = {str(item.url) for item in evidence if item.source_type in {"official", "release"}}
+            independent = {str(item.url) for item in evidence if item.source_type in {"community", "report"}}
+            adoption = {str(url) for url in analysis.adoption_evidence_urls}
+            updates = {str(url) for url in analysis.update_evidence_urls}
+            if not adoption or not adoption <= independent:
+                analysis.quality = EvidenceQuality.insufficient
+                analysis.open_questions = ["missing cited independent evidence of real product usage"] + analysis.open_questions[:7]
+            cites_current_announcement = not candidate.announcement_url or any(
+                canonicalize_url(url) == canonicalize_url(str(candidate.announcement_url)) for url in updates
+            )
+            if candidate.market_segment == "established" and (not updates or not updates <= official or not cites_current_announcement):
+                analysis.quality = EvidenceQuality.insufficient
+                analysis.open_questions = ["missing cited official evidence of a material application update"] + analysis.open_questions[:7]
         return ResearchPack(candidate=candidate, evidence=evidence,
                             collection_diagnostics=collection_errors[:20], **analysis.model_dump())
 

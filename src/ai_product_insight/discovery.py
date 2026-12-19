@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 
 from .config import WorkflowConfig
@@ -26,9 +27,18 @@ def deduplicate(candidates: Iterable[ProductCandidate]) -> list[ProductCandidate
     by_url: dict[str, ProductCandidate] = {}
     by_title: set[str] = set()
     for candidate in candidates:
-        url = canonicalize_url(str(candidate.url))
-        title = re.sub(r"\W+", "", candidate.name.casefold())
-        if url in by_url or title in by_title:
+        url = canonicalize_url(str(candidate.announcement_url or candidate.url))
+        title = re.sub(r"\W+", "", candidate.name.casefold()) + (url if candidate.announcement_url else "")
+        if url in by_url:
+            previous = by_url[url]
+            # An official RSS entry often arrives before the matching HN search
+            # result; preserve its exact discussion identity for research.
+            if previous.name.casefold() == candidate.name.casefold() and candidate.hn_story_id:
+                previous.hn_story_id = previous.hn_story_id or candidate.hn_story_id
+                previous.discussion_points = max(previous.discussion_points, candidate.discussion_points)
+                previous.discussion_comments = max(previous.discussion_comments, candidate.discussion_comments)
+            continue
+        if title in by_title:
             continue
         by_url[url] = candidate
         by_title.add(title)
@@ -54,9 +64,12 @@ class DiscoveryAgent:
                 continue
             try:
                 candidates.extend(fetch_source(source, self.fetcher))
-            except (FetchError, ValueError, OSError) as exc:
+            except (FetchError, ValueError, OSError, ET.ParseError) as exc:
                 errors.append(f"{source.name}: {exc}")
         unique = deduplicate(candidates)
-        unique.sort(key=heuristic_value, reverse=True)
+        unique.sort(key=lambda c: (
+            self.config.prefer_adopted_apps and c.market_segment == "established",
+            heuristic_value(c), c.discussion_comments,
+        ), reverse=True)
         return unique[: self.config.max_candidates], errors
 

@@ -45,6 +45,10 @@ jobs:
 
       - uses: actions/checkout@v6
 
+      - name: Load unmerged draft history
+        if: ${{ inputs.product_name == '' }}
+        run: git fetch origin '+refs/heads/insight-draft/*:refs/remotes/origin/insight-draft/*'
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -82,6 +86,7 @@ jobs:
             output/social/
             inputs/assets/
             data/runs/
+            data/topic-history/
           if-no-files-found: error
 
       - name: Create draft branch
@@ -93,6 +98,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git add -f output/drafts output/social inputs/assets data/runs
+          if [ -d data/topic-history ]; then git add data/topic-history; fi
           body_file="$(git diff --cached --name-only --diff-filter=AM | grep '^output/social/.*/pr-body.md$' | head -n 1 || true)"
           git commit -m "content: add article and social drafts"
           git push origin "$branch"

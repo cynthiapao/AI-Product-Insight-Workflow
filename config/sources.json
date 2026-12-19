@@ -1,29 +1,119 @@
 {
   "sources": [
     {
+      "name": "OpenAI application releases",
+      "kind": "product_feed",
+      "url": "https://openai.com/news/rss.xml",
+      "limit": 30,
+      "lookback_days": 21,
+      "products": [
+        {
+          "name": "ChatGPT",
+          "url": "https://chatgpt.com/",
+          "official_domains": [
+            "openai.com",
+            "chatgpt.com"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Google application releases",
+      "kind": "product_feed",
+      "url": "https://blog.google/technology/ai/rss/",
+      "limit": 30,
+      "lookback_days": 21,
+      "products": [
+        {
+          "name": "Gemini",
+          "url": "https://gemini.google.com/",
+          "official_domains": [
+            "blog.google",
+            "gemini.google.com"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Established app updates",
+      "kind": "product_updates",
+      "url": "https://hn.algolia.com/api/v1/search_by_date",
+      "limit": 24,
+      "lookback_days": 21,
+      "min_comments": 10,
+      "min_points": 20,
+      "products": [
+        {
+          "name": "ChatGPT",
+          "url": "https://chatgpt.com/",
+          "official_domains": [
+            "openai.com",
+            "chatgpt.com"
+          ]
+        },
+        {
+          "name": "Claude",
+          "url": "https://claude.ai/",
+          "official_domains": [
+            "anthropic.com",
+            "claude.com",
+            "claude.ai"
+          ]
+        },
+        {
+          "name": "Gemini",
+          "url": "https://gemini.google.com/",
+          "official_domains": [
+            "blog.google",
+            "gemini.google.com"
+          ]
+        },
+        {
+          "name": "Perplexity",
+          "url": "https://www.perplexity.ai/",
+          "official_domains": [
+            "perplexity.ai"
+          ]
+        },
+        {
+          "name": "Cursor",
+          "url": "https://cursor.com/",
+          "official_domains": [
+            "cursor.com"
+          ]
+        },
+        {
+          "name": "Notion",
+          "url": "https://www.notion.com/",
+          "official_domains": [
+            "notion.com",
+            "notion.so"
+          ]
+        },
+        {
+          "name": "Canva",
+          "url": "https://www.canva.com/",
+          "official_domains": [
+            "canva.com"
+          ]
+        },
+        {
+          "name": "Figma",
+          "url": "https://www.figma.com/",
+          "official_domains": [
+            "figma.com"
+          ]
+        }
+      ]
+    },
+    {
       "name": "Hacker News Show",
       "kind": "hackernews_search",
       "url": "https://hn.algolia.com/api/v1/search_by_date",
-      "limit": 24
-    },
-    {
-      "name": "Product Hunt",
-      "kind": "rss",
-      "url": "https://www.producthunt.com/feed",
-      "limit": 12,
-      "enabled": false
-    },
-    {
-      "name": "Hugging Face Blog",
-      "kind": "rss",
-      "url": "https://huggingface.co/blog/feed.xml",
-      "limit": 8
-    },
-    {
-      "name": "Google AI Blog",
-      "kind": "rss",
-      "url": "https://blog.google/technology/ai/rss/",
-      "limit": 8
+      "limit": 6,
+      "lookback_days": 21,
+      "min_comments": 15,
+      "min_points": 30
     }
   ],
   "max_candidates": 35,
@@ -48,5 +138,8 @@
   "deepseek_base_url": "https://api.deepseek.com",
   "deepseek_fast_model": "deepseek-v4-flash",
   "deepseek_quality_model": "deepseek-v4-pro",
-  "request_timeout_seconds": 25
+  "request_timeout_seconds": 25,
+  "prefer_adopted_apps": true,
+  "product_cooldown_days": 56,
+  "emerging_window": 4
 }

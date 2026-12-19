@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from .agents import AgentCrew
 from .discovery import DiscoveryAgent
+from .history import filter_history, load_history, record_coverage
 from .models import (
     ArticleDraft,
     ClarificationItem,
@@ -38,6 +39,7 @@ class InsightPipeline:
         self.output_dir = output_dir
         self.runs_dir = runs_dir
         project_root = output_dir.parent.parent if output_dir.parent.name == "output" else output_dir.parent
+        self.project_root = project_root
         self.social_output_dir = social_output_dir or output_dir.parent / "social"
         self.assets_dir = assets_dir or project_root / "inputs" / "assets"
 
@@ -63,6 +65,13 @@ class InsightPipeline:
             report.candidate_count = len(candidates)
             self._write_json(checkpoint_dir / "01-candidates.json", candidates)
 
+            if mode == "scheduled" and self.discovery.config.prefer_adopted_apps:
+                candidates, excluded = filter_history(
+                    candidates, load_history(self.project_root, self.runs_dir),
+                    cooldown_days=self.discovery.config.product_cooldown_days,
+                    emerging_window=self.discovery.config.emerging_window,
+                )
+                self._write_json(checkpoint_dir / "00-history-exclusions.json", excluded)
             selected = self.crew.scout.select(candidates)
             report.selected_count = len(selected)
             self._write_json(checkpoint_dir / "02-selected.json", selected)
@@ -93,6 +102,9 @@ class InsightPipeline:
                     checkpoint_dir / f"05-social-{candidate.candidate_id}.json",
                 )
                 if mode == "scheduled":
+                    if report.outputs and self.discovery.config.prefer_adopted_apps:
+                        record_coverage(self.project_root, candidate, run_id,
+                                        generated_at=datetime.now(timezone.utc).isoformat())
                     break
 
         except Exception as exc:  # The report is the operational failure boundary.

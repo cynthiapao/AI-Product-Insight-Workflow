@@ -197,14 +197,14 @@ def fetch_hackernews(source: SourceConfig, fetcher: HttpFetcher) -> list[Product
 
 def fetch_hackernews_search(source: SourceConfig, fetcher: HttpFetcher) -> list[ProductCandidate]:
     """Find recent AI Show HN launches with a direct product link and discussion."""
-    cutoff = int((datetime.now(timezone.utc) - timedelta(days=21)).timestamp())
+    cutoff = int((datetime.now(timezone.utc) - timedelta(days=source.lookback_days)).timestamp())
     hits: dict[str, dict[str, Any]] = {}
     query_errors: list[str] = []
     for query in ("AI", "agent", "assistant"):
         params = urlencode({
             "query": query,
             "tags": "show_hn",
-            "numericFilters": f"created_at_i>{cutoff},num_comments>=5",
+            "numericFilters": f"created_at_i>{cutoff},num_comments>={source.min_comments},points>={source.min_points}",
             "hitsPerPage": 50,
         })
         try:
@@ -243,10 +243,86 @@ def fetch_hackernews_search(source: SourceConfig, fetcher: HttpFetcher) -> list[
             source=source.name,
             summary=summary,
             hn_story_id=int(hit["objectID"]),
+            announcement_url=url,
+            discussion_points=max(0, hit.get("points") or 0),
+            discussion_comments=max(0, hit.get("num_comments") or 0),
             published_at=datetime.fromtimestamp(created_at, timezone.utc) if isinstance(created_at, int) else None,
         ))
         if len(candidates) >= source.limit:
             break
+    return candidates
+
+
+def fetch_product_updates(source: SourceConfig, fetcher: HttpFetcher) -> list[ProductCandidate]:
+    """Find dated, product-owned announcements; watchlist membership is not adoption proof."""
+    cutoff = int((datetime.now(timezone.utc) - timedelta(days=source.lookback_days)).timestamp())
+    candidates: list[ProductCandidate] = []
+    errors: list[str] = []
+    for product in source.products:
+        params = urlencode({"query": product.name, "tags": "story", "hitsPerPage": 30,
+                            "numericFilters": f"created_at_i>{cutoff},num_comments>={source.min_comments},points>={source.min_points}"})
+        try:
+            payload = fetcher.fetch_json(f"{source.url}?{params}")
+            if not isinstance(payload, dict) or not isinstance(payload.get("hits"), list):
+                raise FetchError("invalid product update search response")
+        except (FetchError, OSError, ValueError) as exc:
+            errors.append(f"{product.name}: {exc}")
+            continue
+        for hit in payload["hits"]:
+            if not isinstance(hit, dict):
+                continue
+            url, title = str(hit.get("url") or ""), str(hit.get("title") or "")
+            host = (urlsplit(url).hostname or "").lower()
+            created = hit.get("created_at_i")
+            if (not is_safe_public_url(url) or not str(hit.get("objectID", "")).isdigit()
+                    or not isinstance(created, int) or created <= cutoff
+                    or (hit.get("num_comments") or 0) < source.min_comments
+                    or (hit.get("points") or 0) < source.min_points
+                    or not any(host == d or host.endswith("." + d) for d in product.official_domains)
+                    or not re.search(r"(?<!\w)" + re.escape(product.name) + r"(?!\w)", title, re.I)
+                    or urlsplit(url).path.rstrip("/") == ""):
+                continue
+            candidates.append(ProductCandidate(
+                name=product.name, url=product.url, source=source.name,
+                summary=f"{title}. {_plain_hn_text(str(hit.get('story_text') or ''))}"[:1200],
+                published_at=datetime.fromtimestamp(created, timezone.utc),
+                hn_story_id=int(hit["objectID"]), announcement_url=url,
+                market_segment="established", official_domains=product.official_domains,
+                discussion_points=max(0, hit.get("points") or 0),
+                discussion_comments=max(0, hit.get("num_comments") or 0),
+            ))
+    if len(errors) == len(source.products) and errors:
+        raise FetchError("Product update queries failed: " + "; ".join(errors))
+    if errors:
+        import warnings
+        warnings.warn("Partial product update search failure: " + "; ".join(errors), RuntimeWarning)
+    candidates.sort(key=lambda c: (c.discussion_comments, c.discussion_points), reverse=True)
+    # Keep a balanced pool: one announcement per product before second announcements.
+    first, rest, seen = [], [], set()
+    for candidate in candidates:
+        (rest if candidate.name in seen else first).append(candidate)
+        seen.add(candidate.name)
+    return (first + rest)[:source.limit]
+
+
+def fetch_product_feed(source: SourceConfig, fetcher: HttpFetcher) -> list[ProductCandidate]:
+    cutoff = datetime.now(timezone.utc) - timedelta(days=source.lookback_days)
+    candidates = []
+    for item in parse_feed(fetcher.fetch_text(str(source.url)), source):
+        if not item.published_at or item.published_at.replace(tzinfo=item.published_at.tzinfo or timezone.utc) < cutoff:
+            continue
+        for product in source.products:
+            host = (urlsplit(str(item.url)).hostname or "").lower()
+            if (not is_safe_public_url(str(item.url))
+                    or not any(host == d or host.endswith("." + d) for d in product.official_domains)
+                    or not re.search(r"(?<!\w)" + re.escape(product.name) + r"(?!\w)", item.name, re.I)):
+                continue
+            candidates.append(ProductCandidate(
+                name=product.name, url=product.url, source=source.name,
+                summary=f"{item.name}. {item.summary}"[:1200], published_at=item.published_at,
+                announcement_url=item.url, official_domains=product.official_domains,
+                market_segment="established",
+            ))
     return candidates
 
 
@@ -255,6 +331,10 @@ def _plain_hn_text(value: str) -> str:
 
 
 def fetch_source(source: SourceConfig, fetcher: HttpFetcher) -> list[ProductCandidate]:
+    if source.kind == "product_feed":
+        return fetch_product_feed(source, fetcher)
+    if source.kind == "product_updates":
+        return fetch_product_updates(source, fetcher)
     if source.kind == "rss":
         return parse_feed(fetcher.fetch_text(str(source.url)), source)
     if source.kind == "hackernews":
