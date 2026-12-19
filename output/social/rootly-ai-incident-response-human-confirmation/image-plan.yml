@@ -1,0 +1,22 @@
+article_slug: "rootly-ai-incident-response-human-confirmation"
+screenshots:
+  - screenshot_id: "rootly-slack-workflow"
+    filename: "01-rootly-slack-workflow.png"
+    required: true
+    source_kind: "product"
+    purpose: "展示 AI 能力如何沿着团队已有的协作入口进入事件处理。"
+    capture: "截取 Rootly 官方 Agents 页面或官方演示中可核验的 Slack 事件对话，保留产品身份及上下文。不要拼接未发生的操作。"
+    annotation: "协作入口与事件上下文"
+    used_for:
+      - x
+      - xiaohongshu
+  - screenshot_id: "rootly-context-memory"
+    filename: "02-rootly-context-memory.png"
+    required: true
+    source_kind: "product"
+    purpose: "展示事件历史、复盘等上下文如何供后续任务使用。"
+    capture: "截取 Rootly 官方 Agents 页面中 Atlas 的上下文来源与输出关系图，保留图例；标注为官方示意，不当作真实用户运行记录。"
+    annotation: "官方上下文示意"
+    used_for:
+      - x
+      - xiaohongshu

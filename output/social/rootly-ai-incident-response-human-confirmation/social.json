@@ -1,0 +1,146 @@
+{
+  "social_standard": "v5",
+  "content_track": "deep_insight",
+  "article_slug": "rootly-ai-incident-response-human-confirmation",
+  "key_takeaway": "企业 AI 的价值在于沿着已有协作习惯接管排查与协调任务，并把每次处理过程变成后续可以调用的组织经验。",
+  "x_post": {
+    "format": "thread",
+    "text": "Moving into a physical industry made downtime costs more tangible to me. That is why @rootlyhq caught my attention: AI investigation sits inside the team's existing incident workflow, including Slack. I am looking at its public design, not a hands-on test.",
+    "headline": "AI Where Incident Work Happens",
+    "image_recommended": true,
+    "image_brief": "Use a real screenshot of the Rootly AI SRE example showing the MCP tool calls and suggested solution, with a clear overlay or caption highlighting the human confirmation step.",
+    "alt_text": "Rootly AI SRE example showing evidence gathering and suggested fix with human approval required",
+    "visual_caption": "Delegate tasks. Keep context. Reuse experience.",
+    "comparison_rows": [],
+    "thread": [
+      {
+        "text": "Moving into a physical industry made downtime costs more tangible to me. That is why @rootlyhq caught my attention: AI investigation sits inside the team's existing incident workflow, including Slack. I am looking at its public design, not a hands-on test.",
+        "image_kind": "cover",
+        "screenshot_id": null,
+        "alt_text": "Summary of AI tasks, collaboration and reusable incident context."
+      },
+      {
+        "text": "Incident response includes investigation, paging owners, updating stakeholders and handing work over. Rootly organizes these around a shared incident record, so findings can move into the next task instead of staying in a separate AI chat.",
+        "image_kind": "screenshot",
+        "screenshot_id": "rootly-slack-workflow",
+        "alt_text": "Rootly collaboration interface shown on its official website."
+      },
+      {
+        "text": "The investigation itself matters. Rootly shows AI correlating alerts, code changes and past incidents to propose a cause with evidence. The useful handoff: an engineer can start by checking a working theory. Actual time savings still need measurement.",
+        "image_kind": "none",
+        "screenshot_id": null,
+        "alt_text": ""
+      },
+      {
+        "text": "The second idea is organizational memory. Rootly describes Atlas as drawing on incident history, call notes, retrospectives and other context. My takeaway: each completed response can give the next investigation a better starting point.",
+        "image_kind": "screenshot",
+        "screenshot_id": "rootly-context-memory",
+        "alt_text": "Official Rootly diagram showing incident context feeding Atlas."
+      },
+      {
+        "text": "Rootly is a software incident-response product. Applying the pattern to physical operations would need different data and field controls. Where would you first delegate work to AI: investigation, coordination, or retrospective drafting?",
+        "image_kind": "none",
+        "screenshot_id": null,
+        "alt_text": ""
+      }
+    ],
+    "mentions_applicable": true,
+    "official_mentions": [
+      {
+        "product_name": "Rootly",
+        "handle": "@rootlyhq",
+        "profile_url": "https://x.com/rootlyhq",
+        "verification_status": "needs_review"
+      }
+    ],
+    "unresolved_product_mentions": []
+  },
+  "xiaohongshu": {
+    "title": "Rootly 给我的 AI 提效启发",
+    "body": "以前我在这里分享的 AI 产品，大多来自互联网和软件领域。进入实体行业后，我更能切身感受到故障对生产成本的影响。排查和恢复每多花一点时间，都可能意味着额外的生产损失。这也让我开始思考，AI 更适合用在哪些提效场景？\n\n最近关注了一个做软件系统故障响应的产品 Rootly。它很吸引我的一点，是将 AI 能力集成到企业原有的协作工具中，比如 Slack。工程师在熟悉的工作环境里就能跟进故障、查看排查进展、协调相关同事，减少在不同系统间切换和重复沟通的时间。\n\n排查本身也是一个很值得关注的提效场景。从官方介绍来看，Rootly 的 AI 可以结合告警、代码变更和历史故障，帮助工程师梳理可能的原因及依据。每次故障的处理记录和复盘，又能为下一次排查提供参考。\n\n虽然 Rootly 面向软件系统，但我觉得这种产品思路对生产制造也有启发。想做好企业 AI 产品，既要了解哪些工作耗时，也要熟悉业务人员日常的工作方式。\n\n也想和大家聊聊，你对生产制造行业的印象是什么？有哪些方面是你一直比较好奇的？",
+    "hashtags": [
+      "AI产品",
+      "企业AI",
+      "产品经理",
+      "人机协作"
+    ]
+  },
+  "carousel": [
+    {
+      "order": 1,
+      "kind": "cover",
+      "title": "从故障成本看 AI 提效",
+      "body": "进入实体行业后，我更能切身感受到故障对生产成本的影响。Rootly 是一个面向软件系统的故障响应产品，它的设计让我开始关注 AI 在排查与协作中的提效价值。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 2,
+      "kind": "screenshot",
+      "title": "融入企业已有的协作习惯",
+      "body": "Rootly 将 AI 能力集成到 Slack 等团队已有的协作工具中。工程师可以在熟悉的环境里查看调查进展、协调相关人员，减少切换工具和重复沟通的时间。",
+      "comparison_rows": [],
+      "screenshot_id": "rootly-slack-workflow"
+    },
+    {
+      "order": 3,
+      "kind": "insight",
+      "title": "缩短故障排查时间",
+      "body": "根据官方展示，AI 可以关联告警、代码变更和历史故障，梳理可能的原因及依据，供工程师进一步验证。查找和整理信息是值得优先考虑的提效环节，具体效果仍需结合实际使用评估。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 4,
+      "kind": "screenshot",
+      "title": "让历史经验服务下一次排查",
+      "body": "Rootly 将历史故障、会议记录和复盘等信息用于后续调查。团队处理过的问题和积累的经验，可以为下一次排查提供参考。这张图来自官方产品介绍。",
+      "comparison_rows": [],
+      "screenshot_id": "rootly-context-memory"
+    },
+    {
+      "order": 5,
+      "kind": "insight",
+      "title": "对生产制造的启发",
+      "body": "Rootly 面向软件系统故障响应。生产制造也存在排查与协作需求，如果借鉴这类设计，还需要考虑设备数据、维修记录、人员权限和现场操作条件。",
+      "comparison_rows": [],
+      "screenshot_id": null
+    },
+    {
+      "order": 6,
+      "kind": "closing",
+      "title": "从业务场景出发",
+      "body": "了解业务人员的日常工作方式，找到其中耗时、重复且适合 AI 辅助的环节，再评估实际效果。你对生产制造行业的印象是什么？有哪些方面是你一直比较好奇的？",
+      "comparison_rows": [],
+      "screenshot_id": null
+    }
+  ],
+  "screenshots": [
+    {
+      "screenshot_id": "rootly-slack-workflow",
+      "filename": "01-rootly-slack-workflow.png",
+      "required": true,
+      "source_kind": "product",
+      "purpose": "展示 AI 能力如何沿着团队已有的协作入口进入事件处理。",
+      "capture": "截取 Rootly 官方 Agents 页面或官方演示中可核验的 Slack 事件对话，保留产品身份及上下文。不要拼接未发生的操作。",
+      "annotation": "协作入口与事件上下文",
+      "used_for": [
+        "x",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "screenshot_id": "rootly-context-memory",
+      "filename": "02-rootly-context-memory.png",
+      "required": true,
+      "source_kind": "product",
+      "purpose": "展示事件历史、复盘等上下文如何供后续任务使用。",
+      "capture": "截取 Rootly 官方 Agents 页面中 Atlas 的上下文来源与输出关系图，保留图例；标注为官方示意，不当作真实用户运行记录。",
+      "annotation": "官方上下文示意",
+      "used_for": [
+        "x",
+        "xiaohongshu"
+      ]
+    }
+  ]
+}

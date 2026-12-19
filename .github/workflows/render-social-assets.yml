@@ -5,7 +5,10 @@ on:
     branches:
       - "insight-draft/**"
     paths:
-      - "inputs/assets/**"
+      - "inputs/assets/**/*.png"
+      - "inputs/assets/**/*.jpg"
+      - "inputs/assets/**/*.jpeg"
+      - "inputs/assets/**/*.webp"
   workflow_dispatch:
     inputs:
       slug:
@@ -28,18 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 2
-
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Install renderer and Chinese font
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk
-          python -m pip install -e .
+          fetch-depth: 0
 
       - name: Resolve article slug
         id: article
@@ -50,15 +42,66 @@ jobs:
         run: |
           slug="$MANUAL_SLUG"
           if [ -z "$slug" ]; then
-            slug="$(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- inputs/assets | awk -F/ 'NF >= 3 {print $3}' | sort -u | head -1)"
+            # Compare the entire push, including pushes containing several commits.
+            # A newly created branch has an all-zero before SHA.
+            if [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
+              changed="$(git ls-tree -r --name-only "$GITHUB_SHA" -- inputs/assets)"
+            else
+              changed="$(git diff --name-only --diff-filter=AMR "$BEFORE_SHA" "$GITHUB_SHA" -- inputs/assets)"
+            fi
+            slugs="$(printf '%s\n' "$changed" | awk -F/ 'NF == 4 && $4 ~ /\.(png|jpe?g|webp)$/ {print $3}' | sort -u)"
+            if [ -z "$slugs" ]; then
+              echo "此次没有新增或修改截图，跳过配图。"
+              exit 0
+            fi
+            if [[ "$slugs" == *$'\n'* ]]; then
+              echo "本次推送涉及多个产品，请分别通过手动运行指定文章 slug。" >&2
+              exit 2
+            fi
+            slug="$slugs"
           fi
-          if [ -z "$slug" ] || [[ ! "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+          if [[ ! "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
             echo "Unable to determine a safe article slug" >&2
             exit 2
           fi
+          # Wait for all required images before starting an automatic render.
+          if [ -z "$MANUAL_SLUG" ]; then
+            missing="$(python3 - "$slug" <<'PYTHON'
+          import json
+          import sys
+          from pathlib import Path
+
+          slug = sys.argv[1]
+          bundle = json.loads(Path(f"output/social/{slug}/social.json").read_text(encoding="utf-8"))
+          assets = Path(f"inputs/assets/{slug}")
+          for screenshot in bundle["screenshots"]:
+              if screenshot["required"] and not (assets / screenshot["filename"]).is_file():
+                  print(screenshot["filename"])
+          PYTHON
+            )"
+            if [ -n "$missing" ]; then
+              echo "等待剩余必需截图："
+              printf '%s\n' "$missing"
+              exit 0
+            fi
+          fi
           echo "slug=$slug" >> "$GITHUB_OUTPUT"
 
+      - uses: actions/setup-python@v6
+        if: ${{ steps.article.outputs.slug != '' }}
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install renderer and Chinese font
+        if: ${{ steps.article.outputs.slug != '' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+          python -m pip install -e .
+
       - name: Validate screenshots and render platform images
+        if: ${{ steps.article.outputs.slug != '' }}
         id: render
         shell: bash
         env:
@@ -81,16 +124,22 @@ jobs:
           fi
 
       - name: Commit rendered images to the draft branch
+        if: ${{ steps.article.outputs.slug != '' }}
         env:
           SLUG: ${{ steps.article.outputs.slug }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "output/social/$SLUG/rendered"
-          git commit -m "content: render social images for $SLUG"
+          if git diff --cached --quiet; then
+            echo "配图与现有版本相同，无需提交。"
+            exit 0
+          fi
+          git commit -m "内容：生成 $SLUG 社交配图"
           git push origin "HEAD:$GITHUB_REF_NAME"
 
       - name: Comment on the existing Draft PR
+        if: ${{ steps.article.outputs.slug != '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SLUG: ${{ steps.article.outputs.slug }}
@@ -101,6 +150,7 @@ jobs:
           fi
 
       - name: Upload rendered images for review
+        if: ${{ steps.article.outputs.slug != '' }}
         uses: actions/upload-artifact@v7
         with:
           name: social-assets-${{ steps.article.outputs.slug }}-${{ github.run_id }}
