@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .agents import AgentCrew, EditorAgent, InsightAgent, ResearchAgent, ScoutAgent, SocialRepurposeAgent
 from .config import WorkflowConfig
+from .quality_review import QualityReviewer
 from .discovery import DiscoveryAgent
 from .editorial import EditorialContext
 from .llm import DeepSeekClient, JsonLLM, OfflineDemoLLM
@@ -133,6 +134,7 @@ def build_agent_crew(
         researcher=ResearchAgent(fast_llm, fetcher, config),
         analyst=InsightAgent(quality_llm, editorial_context),
         editor=EditorAgent(quality_llm, editorial_context),
+        reviewer=QualityReviewer(quality_llm),
         social=SocialRepurposeAgent(
             quality_llm,
             editorial_context,

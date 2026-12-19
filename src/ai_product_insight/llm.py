@@ -73,6 +73,10 @@ class OfflineDemoLLM:
 
     def generate_json(self, system: str, user: str) -> dict[str, Any]:
         data = json.loads(user)
+        if "[QUALITY_REVIEW]" in system:
+            return {"issues": []}
+        if "[QUALITY_REVISION]" in system:
+            return data["draft"]
         if "[ANGLE]" in system:
             return {
                 "reader_problem": "用户需要理解任务执行过程并减少重复操作和等待。",
