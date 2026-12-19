@@ -1,0 +1,26 @@
+[
+  {
+    "candidate_id": "60858b17211c89f6",
+    "name": "Rootly",
+    "url": "https://rootly.com/",
+    "source": "manual",
+    "summary": "分析 AI 如何接入故障响应，重点拆解排查证据、协作交接、人工确认与复盘。没有亲测记录，不得虚构使用经历；采用情况和效果数字须注明来源。",
+    "hn_story_id": null,
+    "market_segment": "emerging",
+    "announcement_url": null,
+    "official_domains": [],
+    "discussion_points": 0,
+    "discussion_comments": 0,
+    "published_at": null,
+    "discovered_at": "2026-12-19T05:36:14.694199Z",
+    "manual": true,
+    "score": {
+      "relevance": 4,
+      "novelty": 3,
+      "product_depth": 4,
+      "evidence": 2,
+      "total": 3.45,
+      "reason": "Rootly 将 AI 接入故障响应流程，涉及排查证据、协作交接、人工确认与复盘，属于可拆解工作流机制的 B 端应用，适合 AI 产品经理分析人机协作与责任边界。但候选摘要明确没有亲测记录，且缺少公开使用规模与效果数据，证据强度有限，需补充官方文档、案例或可体验入口后再深入。"
+    }
+  }
+]

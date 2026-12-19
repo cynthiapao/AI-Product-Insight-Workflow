@@ -1,0 +1,12 @@
+article_slug: "rootly-ai-incident-response-human-confirmation"
+screenshots:
+  - screenshot_id: "rootly-ai-sre-example"
+    filename: "01-rootly-ai-sre-example.png"
+    required: true
+    source_kind: "product"
+    purpose: "展示 Rootly AI Agent 在故障响应中的实际工作流，包括 MCP 工具调用、证据收集和人工确认步骤。"
+    capture: "截取 Rootly 官网 AI SRE 示例部分，包含 get_incident、find_related_incidents、suggest_solutions 的工具调用记录，以及建议方案和人工确认按钮。"
+    annotation: "可标注“AI 收集证据并建议，但需人工确认”"
+    used_for:
+      - x
+      - xiaohongshu

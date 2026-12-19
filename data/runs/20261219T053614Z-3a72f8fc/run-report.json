@@ -1,0 +1,23 @@
+{
+  "run_id": "20261219T053614Z-3a72f8fc",
+  "mode": "manual",
+  "status": "completed",
+  "candidate_count": 1,
+  "selected_count": 1,
+  "outputs": [
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/drafts/rootly-ai-incident-response-human-confirmation.json",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/drafts/rootly-ai-incident-response-human-confirmation.md",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/drafts/rootly-ai-incident-response-human-confirmation.card.html",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/rootly-ai-incident-response-human-confirmation/social.json",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/rootly-ai-incident-response-human-confirmation/x-post.md",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/rootly-ai-incident-response-human-confirmation/xiaohongshu.md",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/rootly-ai-incident-response-human-confirmation/image-plan.yml",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/rootly-ai-incident-response-human-confirmation/pr-body.md",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/rootly-ai-incident-response-human-confirmation/social-cards.html",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/output/social/rootly-ai-incident-response-human-confirmation/social-cards.css",
+    "/home/runner/work/AI-Product-Insight-Workflow/AI-Product-Insight-Workflow/inputs/assets/rootly-ai-incident-response-human-confirmation/README.md"
+  ],
+  "errors": [],
+  "started_at": "2026-12-19T05:36:14.694302Z",
+  "finished_at": "2026-12-19T05:36:59.806658Z"
+}
