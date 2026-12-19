@@ -10,6 +10,7 @@
 
 `inputs/assets/rootly-ai-incident-response-human-confirmation/`
 
-- [ ] `01-rootly-ai-sre-example.png`：展示 Rootly AI Agent 在故障响应中的实际工作流，包括 MCP 工具调用、证据收集和人工确认步骤。
+- [ ] `01-rootly-slack-workflow.png`：展示 AI 能力如何沿着团队已有的协作入口进入事件处理。
+- [ ] `02-rootly-context-memory.png`：展示事件历史、复盘等上下文如何供后续任务使用。
 
 截图提交到当前草稿分支后，第二段工作流会自动生成社交配图，并继续更新这个 Draft PR。`social-cards.html` 和 `social-cards.css` 可直接在浏览器中预览和修改。合并 PR 不会自动发布内容。

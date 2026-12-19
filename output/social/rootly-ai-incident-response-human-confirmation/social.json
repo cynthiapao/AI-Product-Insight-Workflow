@@ -2,48 +2,43 @@
   "social_standard": "v5",
   "content_track": "deep_insight",
   "article_slug": "rootly-ai-incident-response-human-confirmation",
-  "key_takeaway": "Rootly 的 AI Agent 把故障响应中的证据收集和模式匹配自动化，但执行修复仍需人工确认，这种“人在环中”的设计降低了误判风险，也把责任边界留给了人类。",
+  "key_takeaway": "企业 AI 的价值在于沿着已有协作习惯接管排查与协调任务，并把每次处理过程变成后续可以调用的组织经验。",
   "x_post": {
     "format": "thread",
-    "text": "With @rootlyhq:\n\nRootly's AI Agent doesn't auto-fix incidents. It gathers evidence, matches similar past events, and suggests solutions—but a human confirms before anything changes.\n\nThat's the right call for high-stakes incident response.",
-    "headline": "AI in incident response: evidence first, human approval always",
+    "text": "Moving into a physical industry made downtime costs more tangible to me. That is why @rootlyhq caught my attention: AI investigation sits inside the team's existing incident workflow, including Slack. I am looking at its public design, not a hands-on test.",
+    "headline": "AI Where Incident Work Happens",
     "image_recommended": true,
     "image_brief": "Use a real screenshot of the Rootly AI SRE example showing the MCP tool calls and suggested solution, with a clear overlay or caption highlighting the human confirmation step.",
     "alt_text": "Rootly AI SRE example showing evidence gathering and suggested fix with human approval required",
-    "visual_caption": "AI gathers, human decides",
-    "comparison_rows": [
-      {
-        "label": "Rootly AI Agent",
-        "strength": "Automates evidence gathering and pattern matching",
-        "gap": "No public data on accuracy or audit trail"
-      },
-      {
-        "label": "Traditional incident tools",
-        "strength": "Manual but fully controlled",
-        "gap": "Slow evidence collection and correlation"
-      }
-    ],
+    "visual_caption": "Delegate tasks. Keep context. Reuse experience.",
+    "comparison_rows": [],
     "thread": [
       {
-        "text": "With @rootlyhq:\n\nRootly's AI Agent doesn't auto-fix incidents. It gathers evidence, matches similar past events, and suggests solutions—but a human confirms before anything changes.\n\nThat's the right call for high-stakes incident response.",
+        "text": "Moving into a physical industry made downtime costs more tangible to me. That is why @rootlyhq caught my attention: AI investigation sits inside the team's existing incident workflow, including Slack. I am looking at its public design, not a hands-on test.",
         "image_kind": "cover",
         "screenshot_id": null,
-        "alt_text": "Overview card showing Rootly AI Agent's human-in-the-loop incident response flow"
+        "alt_text": "Summary of AI tasks, collaboration and reusable incident context."
       },
       {
-        "text": "In the official AI SRE example, the agent calls get_incident, find_related_incidents, and suggest_solutions via MCP.\n\nIt surfaces OOMKilled, memory metrics, and deploy commits, then matches INC-4102 and proposes restoring the memory limit in PR #1288.",
+        "text": "Incident response includes investigation, paging owners, updating stakeholders and handing work over. Rootly organizes these around a shared incident record, so findings can move into the next task instead of staying in a separate AI chat.",
         "image_kind": "screenshot",
-        "screenshot_id": "rootly-ai-sre-example",
-        "alt_text": "Screenshot of Rootly AI SRE example showing tool calls and suggested solution"
+        "screenshot_id": "rootly-slack-workflow",
+        "alt_text": "Rootly collaboration interface shown on its official website."
       },
       {
-        "text": "The changelog adds a key detail: when multiple changes are needed, the agent asks for approval all at once in a single card.\n\nThat reduces friction without removing the human decision point.\n\nIt's a practical pattern for AI in high-risk workflows.",
+        "text": "The investigation itself matters. Rootly shows AI correlating alerts, code changes and past incidents to propose a cause with evidence. The useful handoff: an engineer can start by checking a working theory. Actual time savings still need measurement.",
         "image_kind": "none",
         "screenshot_id": null,
         "alt_text": ""
       },
       {
-        "text": "But the public material leaves gaps.\n\nNo data on AI accuracy, false positives, or human override rates. No clear audit trail for approvals.\n\nIf the suggestions are often wrong, the agent adds cognitive load instead of reducing it.",
+        "text": "The second idea is organizational memory. Rootly describes Atlas as drawing on incident history, call notes, retrospectives and other context. My takeaway: each completed response can give the next investigation a better starting point.",
+        "image_kind": "screenshot",
+        "screenshot_id": "rootly-context-memory",
+        "alt_text": "Official Rootly diagram showing incident context feeding Atlas."
+      },
+      {
+        "text": "Rootly is a software incident-response product. Applying the pattern to physical operations would need different data and field controls. Where would you first delegate work to AI: investigation, coordination, or retrospective drafting?",
         "image_kind": "none",
         "screenshot_id": null,
         "alt_text": ""
@@ -61,84 +56,87 @@
     "unresolved_product_mentions": []
   },
   "xiaohongshu": {
-    "title": "AI故障响应，关键在人工确认",
-    "body": "最近看了 Rootly 的 AI Agent 在故障响应里的设计，挺有意思。它不是让 AI 自动修故障，而是让 AI 先收集证据、匹配历史事件，再给出建议，但执行前必须人工确认。\n\n官网展示的 AI SRE 例子很具体：AI 通过 MCP 调用 get_incident、find_related_incidents、suggest_solutions 这些工具，自动收集 OOMKilled、内存指标、部署提交等已知事实，然后匹配到三月份的一个相似事件，最后建议恢复内存限制并引用 PR #1288。但注意，这个建议只是被包装成“已知事实”和“建议方案”，真正执行还得人来点确认。\n\nChangelog 里还提到，如果需要多项更改，AI 会一次性请求批准，在单张卡片里确认，而不是一条条问。这个设计挺聪明，既减少了来回确认的摩擦，又保留了人的决策节点。\n\n不过公开信息里也有明显的空白：AI 建议的准确率、误报率、人工接管率都没有数据，人工确认的审计机制也不清楚。如果 AI 经常给错建议，那它反而会增加响应者的认知负担。\n\n你觉得在高风险场景里，AI 应该做到哪一步？是只给建议，还是可以在某些条件下自动执行？",
+    "title": "Rootly把AI放进协作现场",
+    "body": "此前我关注的 AI 产品，更多在互联网和软件领域。进入实体行业后，故障带来的成本和钱变得更具体：排查耗时、现场等待和协调处理，都可能影响恢复。软件故障同样有经济损失，但这样的工作变化，让我更关心 AI 到底接走了哪些任务。\n\n这也是我关注 Rootly 的原因。它面向软件系统应急，最吸引我的设计，是把 AI 放进团队本来就在用的 Slack 等协作环境：调查结果能回到事件里，后加入的人能补齐背景，进展与后续行动也能围绕同一记录推进。\n\n排查本身当然值得提效。按官方展示，AI 可以关联告警、变更和历史事件，整理可能原因与依据，让工程师接着验证，而不必从零拼信息。这里我看的是公开设计，没有亲测它的实际效果。\n\n另一个亮点是经验复用：处理过程、会议记录和复盘能为下一次调查提供上下文。我认为，企业 AI 值得追求的是接管具体工作，同时让团队少重复走一遍旧路。\n\n这不是说 Rootly 已能处理实体设备故障，迁移还要看数据与现场条件。对你来说，应急处理中最值得先交给 AI 的，是排查线索、协作协调，还是复盘整理？",
     "hashtags": [
-      "AI故障响应",
-      "人机协作",
-      "产品设计"
+      "AI产品",
+      "企业AI",
+      "产品经理",
+      "人机协作"
     ]
   },
   "carousel": [
     {
       "order": 1,
       "kind": "cover",
-      "title": "AI 故障响应，关键在人工确认",
-      "body": "Rootly 的 AI Agent 自动收集证据、匹配历史事件并给出修复建议，但执行前必须人工确认。这种“人在环中”的设计降低了误判风险，也把责任边界留给了人类。",
+      "title": "AI 要接走哪些工作？",
+      "body": "进入实体行业后，我对故障带来的成本更敏感了。Rootly 服务软件系统应急，但它的公开设计让我重新关注：AI 怎样沿着团队已有的习惯，接走耗时的排查与协调任务。",
       "comparison_rows": [],
       "screenshot_id": null
     },
     {
       "order": 2,
       "kind": "screenshot",
-      "title": "AI SRE 的真实工作流",
-      "body": "官网示例中，AI 通过 MCP 调用 get_incident、find_related_incidents、suggest_solutions，收集 OOMKilled、内存指标和部署提交，匹配到 INC-4102，并建议恢复内存限制（PR #1288）。但修复动作需要人工确认。",
+      "title": "从团队已有的入口开始",
+      "body": "Slack 里已经有人、讨论和协作规则。Rootly 把调查与事件响应接进这些入口，值得分析的是结果能否进入后续工作，而不只是在聊天中多一个回答。",
       "comparison_rows": [],
-      "screenshot_id": "rootly-ai-sre-example"
+      "screenshot_id": "rootly-slack-workflow"
     },
     {
       "order": 3,
-      "kind": "comparison",
-      "title": "与传统故障工具对比",
-      "body": "Rootly 把 AI 定位为证据收集和模式匹配的助手，而不是自动执行者。传统工具依赖人工收集和关联信息，速度慢但完全可控；Rootly 自动化了前两步，但保留了人工决策节点。",
-      "comparison_rows": [
-        {
-          "label": "Rootly AI Agent",
-          "strength": "自动收集证据、匹配历史事件",
-          "gap": "缺少准确率、误报率和审计数据"
-        },
-        {
-          "label": "传统故障工具",
-          "strength": "人工控制，责任清晰",
-          "gap": "证据收集和关联耗时"
-        }
-      ],
+      "kind": "insight",
+      "title": "排查本身就值得提效",
+      "body": "按官方展示，AI 关联告警、代码变更和历史事件，整理可能原因及证据。人接着验证假设和处理异常。这个设计尝试替人完成查找、关联和整理，实际节省时间仍需测量。",
+      "comparison_rows": [],
       "screenshot_id": null
     },
     {
       "order": 4,
-      "kind": "insight",
-      "title": "批量确认减少摩擦",
-      "body": "Changelog 提到，当需要多项更改时，AI 会一次性请求批准，在单张卡片中确认，而不是逐条询问。这既减少了来回确认的摩擦，又保留了人的决策节点，是高风险场景中值得借鉴的交互模式。",
+      "kind": "screenshot",
+      "title": "一次处理，为下次留下起点",
+      "body": "Rootly 将事件历史、会议记录和复盘等上下文用于后续调查。我认为，重要的是让经验可查、可纠正、可复用，而不是依赖某个同事记得；这张图是官方示意。",
       "comparison_rows": [],
-      "screenshot_id": null
+      "screenshot_id": "rootly-context-memory"
     },
     {
       "order": 5,
       "kind": "insight",
-      "title": "公开信息的空白",
-      "body": "Rootly 没有公开 AI 建议的准确率、误报率、人工接管率，也没有说明人工确认的审计机制。如果 AI 经常给错建议，反而会增加响应者的认知负担。这些数据是评估 AI 可靠性的关键。",
+      "title": "迁移的是方法，条件要重验",
+      "body": "Rootly 面向软件故障。迁移到实体现场，需要重新核验设备数据、维修记录和操作权限。已有审批机制不能代表所有接入都安全，证据不足也不能写成产品没有相关能力。",
       "comparison_rows": [],
       "screenshot_id": null
     },
     {
       "order": 6,
       "kind": "closing",
-      "title": "产品启示",
-      "body": "在高风险场景中设计 AI 功能，应优先考虑如何将 AI 嵌入现有工作流并保留人工确认节点，而不是追求全自动化。Rootly 的“人在环中”模式务实，但需要证明 AI 建议的质量和可审计性。",
+      "title": "从一条真实任务链设计 AI",
+      "body": "先找到耗时步骤，让 AI 交付可接手的调查、更新或行动项；沿已有协作路径推进，并把过程留下来。你会优先交给 AI 的，是排查、协调还是复盘？",
       "comparison_rows": [],
       "screenshot_id": null
     }
   ],
   "screenshots": [
     {
-      "screenshot_id": "rootly-ai-sre-example",
-      "filename": "01-rootly-ai-sre-example.png",
+      "screenshot_id": "rootly-slack-workflow",
+      "filename": "01-rootly-slack-workflow.png",
       "required": true,
       "source_kind": "product",
-      "purpose": "展示 Rootly AI Agent 在故障响应中的实际工作流，包括 MCP 工具调用、证据收集和人工确认步骤。",
-      "capture": "截取 Rootly 官网 AI SRE 示例部分，包含 get_incident、find_related_incidents、suggest_solutions 的工具调用记录，以及建议方案和人工确认按钮。",
-      "annotation": "可标注“AI 收集证据并建议，但需人工确认”",
+      "purpose": "展示 AI 能力如何沿着团队已有的协作入口进入事件处理。",
+      "capture": "截取 Rootly 官方 Agents 页面或官方演示中可核验的 Slack 事件对话，保留产品身份及上下文。不要拼接未发生的操作。",
+      "annotation": "协作入口与事件上下文",
+      "used_for": [
+        "x",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "screenshot_id": "rootly-context-memory",
+      "filename": "02-rootly-context-memory.png",
+      "required": true,
+      "source_kind": "product",
+      "purpose": "展示事件历史、复盘等上下文如何供后续任务使用。",
+      "capture": "截取 Rootly 官方 Agents 页面中 Atlas 的上下文来源与输出关系图，保留图例；标注为官方示意，不当作真实用户运行记录。",
+      "annotation": "官方上下文示意",
       "used_for": [
         "x",
         "xiaohongshu"
