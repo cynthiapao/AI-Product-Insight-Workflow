@@ -10,6 +10,7 @@ from .editorial import EditorialContext
 from .llm import JsonLLM
 from .models import (
     ArticleContent,
+    EditorialAngle,
     ArticleDraft,
     CandidateSelection,
     ClarificationPlan,
@@ -27,6 +28,7 @@ from .models import (
 )
 from .prompts import (
     ANALYST_SYSTEM,
+    ANGLE_SYSTEM,
     CLARIFIER_SYSTEM,
     COMPARE_ANALYST_SYSTEM,
     COMPARE_EDITOR_SYSTEM,
@@ -582,8 +584,20 @@ class InsightAgent:
         system_prompt = ANALYST_SYSTEM
         if self.editorial_context:
             system_prompt += self.editorial_context.analyst_prompt_suffix()
-        raw_insight = self.llm.generate_json(system_prompt, _json(research.model_dump(mode="json")))
-        return ProductInsight.model_validate(normalize_insight_response(raw_insight, max_patterns=2))
+        payload = research.model_dump(mode="json")
+        payload["author_notes"] = research.candidate.author_notes or (
+            research.candidate.summary if research.candidate.manual else ""
+        )
+        angle = EditorialAngle.model_validate(self.llm.generate_json(ANGLE_SYSTEM, _json(payload)))
+        sources = {canonicalize_url(str(e.url)): e.source_type for e in research.evidence}
+        cited = {canonicalize_url(str(url)) for url in angle.evidence_urls}
+        if not cited <= sources.keys() or not any(sources[url] not in {"feed", "manual"} for url in cited):
+            raise ValueError("选题主线必须引用已抓取的实质证据")
+        payload["editorial_angle"] = angle.model_dump(mode="json")
+        raw_insight = self.llm.generate_json(system_prompt, _json(payload))
+        insight = ProductInsight.model_validate(normalize_insight_response(raw_insight, max_patterns=2))
+        insight.editorial_angle = angle
+        return insight
 
     def clarifying_questions(self, brief: ComparisonBrief, research: list[ResearchPack]) -> ClarificationPlan:
         payload = {
@@ -625,13 +639,15 @@ class EditorAgent:
             "verified_facts": research.verified_facts,
             "open_questions": research.open_questions,
             "insight": insight.model_dump(mode="json"),
+            "author_notes": research.candidate.author_notes or (research.candidate.summary if research.candidate.manual else ""),
+            "evidence": [e.model_dump(mode="json") for e in research.evidence],
         }
         system_prompt = EDITOR_SYSTEM
         if self.editorial_context:
             system_prompt += self.editorial_context.editor_prompt_suffix()
         raw_content = self.llm.generate_json(system_prompt, _json(payload))
         content = ArticleContent.model_validate(normalize_editor_response(raw_content))
-        return ArticleDraft(**content.model_dump(), sources=research.evidence, review_status="draft")
+        return ArticleDraft(**content.model_dump(), sources=research.evidence, author_notes=payload["author_notes"], review_status="draft")
 
     def draft_comparison(
         self,

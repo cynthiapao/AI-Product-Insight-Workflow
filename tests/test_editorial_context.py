@@ -85,7 +85,8 @@ class EditorialContextTests(unittest.TestCase):
         insight = InsightAgent(llm, context).analyze(research)
         EditorAgent(llm, context).draft(research, insight)
 
-        analyst_prompt, editor_prompt = llm.system_prompts
+        angle_prompt, analyst_prompt, editor_prompt = llm.system_prompts
+        self.assertIn("[ANGLE]", angle_prompt)
         self.assertIn("一句话看懂", analyst_prompt)
         self.assertIn("ai-website-design-alignment-v1", analyst_prompt)
         self.assertIn("一句话看懂", editor_prompt)

@@ -94,6 +94,8 @@ class InsightPipeline:
                     report.errors.append(f"Insufficient evidence for {candidate.name}{suffix}")
                     continue
                 insight = self.crew.analyst.analyze(research)
+                if insight.editorial_angle is not None:
+                    self._write_json(checkpoint_dir / f"03-editorial-angle-{candidate.candidate_id}.json", insight.editorial_angle)
                 self._write_json(checkpoint_dir / f"04-insight-{candidate.candidate_id}.json", insight)
                 article = self.crew.editor.draft(research, insight)
                 self._write_article_and_social(

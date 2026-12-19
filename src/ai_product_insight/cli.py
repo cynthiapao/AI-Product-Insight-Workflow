@@ -271,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
     fixture_candidates = None
     fixture_evidence = None
     if args.mode == "manual":
-        manual = ProductCandidate(name=args.name, url=args.url, source="manual", summary=args.notes, manual=True)
+        manual = ProductCandidate(name=args.name, url=args.url, source="manual", author_notes=args.notes, manual=True)
     elif args.mode == "offline-demo":
         fixture_candidates, fixture_evidence = _load_fixture(args.fixture)
 
