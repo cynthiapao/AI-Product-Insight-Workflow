@@ -186,6 +186,38 @@ class AdoptionEvidenceTests(unittest.TestCase):
     def test_known_brand_without_usage_proof_fails(self):
         self.assertEqual(self.research([], ['https://vendor.example/new-workspace']).quality, EvidenceQuality.insufficient)
 
+    def test_established_update_rechecks_specific_firsthand_usage(self):
+        c = candidate()
+        quote = "I tried creating a Today's Tasks list from my projects, but the process was clunky."
+        release = EvidenceItem(title='Release', url=c.announcement_url, source_type='release',
+                               excerpt='Known App now builds custom widgets from its existing workspace.')
+        community = EvidenceItem(title='Discussion', url='https://news.ycombinator.com/item?id=1',
+                                 source_type='community', excerpt='Some speculation about adoption. ' + quote)
+        initial = dict(quality='insufficient', verified_facts=['A user tried the widget for a task list.'],
+                       adoption_evidence_urls=[], update_evidence_urls=[str(release.url)],
+                       open_questions=['No evidence of widespread adoption.'])
+        config = WorkflowConfig(sources=[], prefer_adopted_apps=True)
+        for citation, excerpt, expected in [
+            (str(community.url), quote, EvidenceQuality.usable),
+            (str(community.url), 'Invented quotation claiming many users.', EvidenceQuality.insufficient),
+            (str(release.url), release.excerpt, EvidenceQuality.insufficient),
+            (str(community.url), '', EvidenceQuality.insufficient),
+        ]:
+            with self.subTest(citation=citation, excerpt=excerpt):
+                class LLM:
+                    calls = 0
+                    def generate_json(self, system, user):
+                        self.calls += 1
+                        if '[USAGE_RECHECK]' in system:
+                            return dict(initial, quality='usable', adoption_evidence_urls=[citation],
+                                        adoption_quote=excerpt)
+                        return initial.copy()
+                llm = LLM()
+                result = ResearchAgent(llm, None, config).research(
+                    c, seed_evidence=[release, community], require_evidence_mix=True)
+                self.assertEqual(result.quality, expected)
+                self.assertEqual(llm.calls, 2)
+
     def test_model_cannot_cite_nonexistent_or_promotional_adoption(self):
         for citation in ['https://invented.example/proof', 'https://vendor.example/new-workspace']:
             self.assertEqual(self.research([citation], ['https://vendor.example/new-workspace']).quality, EvidenceQuality.insufficient)
@@ -262,6 +294,27 @@ class PolicyPipelineIntegrationTests(unittest.TestCase):
         self.assertEqual(str(result.items[0].url), str(c.announcement_url))
 
 class CurrentUpdateCitationTests(unittest.TestCase):
+    def test_rss_update_searches_for_exact_announcement_url(self):
+        from ai_product_insight.research import collect_research_evidence
+        from ai_product_insight.sources import FetchedPage
+        c = candidate().model_copy(update={'official_domains':['vendor.example']})
+        announce = str(c.announcement_url)
+        class Fetcher:
+            def fetch_page(self, url):
+                if url == announce:
+                    return FetchedPage(url, '<title>Known App update</title><p>Known App adds workspace approvals and review controls for teams in its collaboration app.</p>')
+                raise FetchError('app requires login')
+            def fetch_json(self, url):
+                if '/search?' in url:
+                    query = parse_qs(urlsplit(url).query)
+                    if query.get('restrictSearchableAttributes') == ['url'] and query['query'] == [announce]:
+                        return {'hits': [{'objectID':'123', 'url':announce, 'title':'Known App update'}]}
+                    return {'hits': []}
+                return {'url':announce, 'title':'Known App update', 'author':'vendor',
+                        'children':[{'author':'user', 'text':'I use Known App every day for review and tried the new workspace controls with my team.'}]}
+        result = collect_research_evidence(c, Fetcher())
+        self.assertEqual([e.source_type for e in result.items], ['release', 'community'])
+
     def test_rss_dedup_retains_exact_hn_discussion(self):
         rss = candidate()
         hn = candidate().model_copy(update={'hn_story_id':123, 'discussion_comments':40})

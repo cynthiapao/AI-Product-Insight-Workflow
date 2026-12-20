@@ -4,10 +4,12 @@ import json
 import re
 from dataclasses import dataclass
 
+from pydantic import ValidationError
+
 from .application_scope import is_clear_non_application
 from .config import WorkflowConfig
 from .editorial import EditorialContext
-from .llm import JsonLLM
+from .llm import JsonLLM, LLMError
 from .models import (
     ArticleContent,
     EditorialAngle,
@@ -34,6 +36,7 @@ from .prompts import (
     COMPARE_EDITOR_SYSTEM,
     EDITOR_SYSTEM,
     RESEARCH_SYSTEM,
+    USAGE_RECHECK_SYSTEM,
     SCOUT_SYSTEM,
     SOCIAL_SYSTEM,
 )
@@ -563,13 +566,32 @@ class ResearchAgent:
             independent = {str(item.url) for item in evidence if item.source_type in {"community", "report"}}
             adoption = {str(url) for url in analysis.adoption_evidence_urls}
             updates = {str(url) for url in analysis.update_evidence_urls}
-            if not adoption or not adoption <= independent:
-                analysis.quality = EvidenceQuality.insufficient
-                analysis.open_questions = ["missing cited independent evidence of real product usage"] + analysis.open_questions[:7]
             cites_current_announcement = not candidate.announcement_url or any(
                 canonicalize_url(url) == canonicalize_url(str(candidate.announcement_url)) for url in updates
             )
-            if candidate.market_segment == "established" and (not updates or not updates <= official or not cites_current_announcement):
+            valid_update = bool(updates) and updates <= official and cites_current_announcement
+            if candidate.market_segment == "established" and valid_update and not adoption and analysis.verified_facts:
+                # Recheck omitted firsthand evidence once, requiring a verbatim source quote.
+                try:
+                    retry = self.llm.generate_json(USAGE_RECHECK_SYSTEM, _json({**payload,
+                        "initial_analysis": analysis.model_dump(mode="json")}))
+                    quote = retry.pop("adoption_quote", "")
+                    revised = ResearchAnalysis.model_validate(normalize_research_response(retry))
+                    revised_urls = {str(url) for url in revised.adoption_evidence_urls}
+                    if (len(revised_urls) == 1 and revised_urls <= independent
+                            and isinstance(quote, str) and len(quote.strip()) >= 20
+                            and any(str(item.url) in revised_urls and quote in item.excerpt for item in evidence)
+                            and revised.verified_facts and revised.quality != EvidenceQuality.insufficient
+                            and {str(url) for url in revised.update_evidence_urls} == updates):
+                        analysis = revised
+                        adoption = revised_urls
+                        collection_errors.append(f"independent usage evidence confirmed on recheck: {next(iter(revised_urls))}")
+                except (LLMError, ValidationError) as exc:
+                    collection_errors.append(f"independent usage evidence recheck failed: {exc}")
+            if not adoption or not adoption <= independent:
+                analysis.quality = EvidenceQuality.insufficient
+                analysis.open_questions = ["missing cited independent evidence of real product usage"] + analysis.open_questions[:7]
+            if candidate.market_segment == "established" and not valid_update:
                 analysis.quality = EvidenceQuality.insufficient
                 analysis.open_questions = ["missing cited official evidence of a material application update"] + analysis.open_questions[:7]
         return ResearchPack(candidate=candidate, evidence=evidence,

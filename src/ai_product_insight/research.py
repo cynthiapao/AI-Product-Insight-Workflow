@@ -250,8 +250,15 @@ def _product_page(fetcher: HttpFetcher, url: str) -> FetchedPage:
 
 
 def _search_hackernews(candidate: ProductCandidate, fetcher: HttpFetcher) -> list[dict[str, object]]:
-    query = quote_plus(f'"{candidate.name}"')
-    search_url = f"https://hn.algolia.com/api/v1/search?query={query}&tags=story&hitsPerPage=5"
+    if candidate.announcement_url and candidate.official_domains:
+        # RSS updates need the discussion of this permalink, not the most popular
+        # discussions of the entire product.
+        query = quote_plus(canonicalize_url(str(candidate.announcement_url)))
+        search_url = (f"https://hn.algolia.com/api/v1/search?query={query}&tags=story"
+                      "&restrictSearchableAttributes=url&hitsPerPage=5&numericFilters=num_comments%3E0")
+    else:
+        query = quote_plus(f'"{candidate.name}"')
+        search_url = f"https://hn.algolia.com/api/v1/search?query={query}&tags=story&hitsPerPage=5"
     payload = fetcher.fetch_json(search_url)
     hits = payload.get("hits", []) if isinstance(payload, dict) else []
     return [hit for hit in hits[:5] if isinstance(hit, dict)] if isinstance(hits, list) else []
@@ -401,7 +408,7 @@ def _fetch_hackernews_evidence(candidate: ProductCandidate, fetcher: HttpFetcher
             continue
         if not isinstance(details, dict):
             continue
-        if candidate.hn_story_id == int(object_id):
+        if candidate.hn_story_id == int(object_id) or (candidate.announcement_url and candidate.official_domains):
             # A discovery hit is only a lead. Verify the original discussion
             # still points to the same product before treating comments as evidence.
             discussion_url = str(details.get("url") or "")
@@ -411,8 +418,10 @@ def _fetch_hackernews_evidence(candidate: ProductCandidate, fetcher: HttpFetcher
                 and bool(candidate.announcement_url and candidate.official_domains)
                 and canonicalize_url(discussion_url) == canonicalize_url(str(candidate.announcement_url))
             )
-            if (not official_url or not (_same_product_site(official_url, discussion_url) or matches_announcement)
-                    or not _name_mentioned(candidate.name, discussion_title)):
+            matches_product = matches_announcement if candidate.announcement_url and candidate.official_domains else (
+                bool(official_url) and _same_product_site(official_url, discussion_url)
+            )
+            if not official_url or not matches_product or not _name_mentioned(candidate.name, discussion_title):
                 errors.append(f"HN discussion {object_id}: original story does not corroborate product identity")
                 continue
         author = details.get("author") or hit.get("author")
